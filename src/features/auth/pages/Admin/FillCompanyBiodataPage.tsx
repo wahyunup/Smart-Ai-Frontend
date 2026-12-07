@@ -21,7 +21,7 @@ export const FillCompanyBiodataPage = () => {
         headingAuth="Lengkapi Profil Perusahaan"
         subHeadingAuth="Tambahkan informasi perusahaan untuk melengkapi akun Anda."
         formContent={
-          <div className="w-full md:w-100 flex flex-col gap-5">
+          <div className="flex w-full max-w-[400px] flex-col gap-5">
             {/* Textarea — address */}
             <div className="flex flex-col gap-2">
               <label
@@ -89,7 +89,7 @@ export const FillCompanyBiodataPage = () => {
           </div>
         }
         footerContent={
-          <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+          <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
             {isLoading ? (
               <Button
                 variant="primary"

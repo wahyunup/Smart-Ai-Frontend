@@ -27,9 +27,9 @@ export const ChatLogPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white 2xl:text-3xl md:text-2xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl md:text-2xl">
           Dashboard Admin Perusahaan
         </h1>
 
@@ -39,8 +39,8 @@ export const ChatLogPage = () => {
           </h3>
 
           {/* Toolbar */}
-          <div className="flex gap-4 items-center">
-            <div className="flex-1 max-w-sm">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="w-full max-w-sm flex-1">
               <Input
                 value={value}
                 onchange={(e) => setValue(e.target.value)}
@@ -49,13 +49,13 @@ export const ChatLogPage = () => {
                 name="search"
                 type="text"
                 htmlFor="search"
-                icon={<Search size={16} className="text-[#6B8C80]" />}
+                icon={<Search size={16} className="text-[#A1AA9F]" />}
               />
             </div>
             {isLoading ? (
               <Button
                 variant="info"
-                classname="px-6 py-3 rounded-[10px] flex items-center gap-2 opacity-75 cursor-not-allowed pointer-events-none"
+                classname="flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-[10px] px-6 py-3 opacity-75 pointer-events-none sm:w-auto"
               >
                 <Icon icon="line-md:loading-loop" width="18" height="18" />
                 Exporting...
@@ -64,7 +64,7 @@ export const ChatLogPage = () => {
               <Button
                 onclick={exportCsv}
                 variant="info"
-                classname="group px-6 py-3 rounded-[10px] flex items-center gap-2"
+                classname="group flex w-full items-center justify-center gap-2 rounded-[10px] px-6 py-3 sm:w-auto"
               >
                 Export CSV
                 <Download
@@ -76,8 +76,7 @@ export const ChatLogPage = () => {
           </div>
 
           {/* Table */}
-          <div className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px] overflow-hidden relative">
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
+          <div className="bg-[#0D120E] border border-white/[.08] rounded-xl overflow-hidden relative">
             <TableHeaderList classname="grid grid-cols-6">
               <span>ID</span>
               <span>Tanggal</span>
@@ -100,22 +99,22 @@ export const ChatLogPage = () => {
                 const uploadedAt = formatDate(item.created_at);
                 return (
                   <>
-                    <span className="font-dm text-[#6B8C80] text-sm text-center">
+                    <span className="font-dm text-[#A1AA9F] text-sm text-center">
                       {item.id}
                     </span>
-                    <span className="font-dm text-[#6B8C80] text-sm text-center">
+                    <span className="font-dm text-[#A1AA9F] text-sm text-center">
                       {uploadedAt}
                     </span>
-                    <span className="font-dm text-[#E8F4F0] text-sm text-center">
+                    <span className="font-dm text-[#E1E6DE] text-sm text-center">
                       {item.username}
                     </span>
                     <Tooltip label={item.question}>
-                      <span className="font-dm text-[#6B8C80] text-sm inline-block 2xl:w-48 md:w-28 truncate text-start">
+                      <span className="font-dm text-[#A1AA9F] text-sm inline-block 2xl:w-48 md:w-28 truncate text-start">
                         {item.question}
                       </span>
                     </Tooltip>
                     <div className="flex justify-center">
-                      <span className="font-dm text-[#6B8C80] text-sm block 2xl:w-56 md:w-28 text-center truncate">
+                      <span className="font-dm text-[#A1AA9F] text-sm block 2xl:w-56 md:w-28 text-center truncate">
                         {item.answer}
                       </span>
                     </div>

@@ -18,13 +18,13 @@ export const CreateAdminCompanyPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="panel-form px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
         <div className="flex flex-col gap-2 mb-10">
-          <h1 className="font-syne font-extrabold text-white 2xl:text-3xl md:text-2xl">
+          <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl md:text-2xl">
             Kelola Admin Perusahaan
           </h1>
-          <h2 className="font-syne font-bold text-[#16FF6E] 2xl:text-xl md:text-base">
+          <h2 className="font-syne font-bold text-[#B6F36A] 2xl:text-xl md:text-base">
             {isEditPage
               ? "Edit Admin Perusahaan"
               : isDetailPage
@@ -39,7 +39,7 @@ export const CreateAdminCompanyPage = () => {
         <div className="flex flex-col gap-8">
           {/* ID field — edit/detail only */}
           {(isEditPage || isDetailPage) && (
-            <div className="w-1/2">
+            <div className="w-full @lg:w-1/2">
               <Input
                 name="idCompany"
                 htmlFor="idCompany"
@@ -53,7 +53,7 @@ export const CreateAdminCompanyPage = () => {
           )}
 
           {/* Row 1 */}
-          <div className="flex gap-5">
+          <div className="grid grid-cols-1 gap-5 @lg:grid-cols-2">
             {isDetailPage ? (
               <>
                 <Input
@@ -106,7 +106,7 @@ export const CreateAdminCompanyPage = () => {
           </div>
 
           {/* Row 2 */}
-          <div className="flex gap-5">
+          <div className="grid grid-cols-1 gap-5 @lg:grid-cols-2">
             {isDetailPage ? (
               <>
                 <Input
@@ -161,7 +161,7 @@ export const CreateAdminCompanyPage = () => {
           </div>
 
           {/* Action buttons */}
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {form.companyName !== "" ||
             form.emailAdmin !== "" ||
             form.fullname !== "" ||

@@ -19,28 +19,26 @@ export const SettingsPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="panel-form px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8">
           {/* ── Page header ── */}
-          <h1 className="font-syne font-extrabold text-white 2xl:text-3xl md:text-xl">
+          <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl md:text-xl">
             Pengaturan Akun
           </h1>
 
           {/* ── Account card ── */}
           <div
-            className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
-                        px-6 py-8 relative overflow-hidden"
+            className="bg-[#0D120E] border border-white/[.08] rounded-xl
+                        relative overflow-hidden px-5 py-6 sm:px-6 sm:py-8"
           >
             {/* shimmer top */}
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
             <h2 className="font-syne font-bold text-white 2xl:text-xl md:text-lg mb-6">
               Informasi Akun
             </h2>
 
-            <div className="flex w-full gap-6">
+            <div className="flex w-full flex-col gap-6 sm:flex-row">
               {/* Avatar */}
-              <div className="w-28 h-28 shrink-0 rounded-[16px] overflow-hidden border border-[#16FF6E]/10 bg-[#0D1F27]">
+              <div className="w-28 h-28 shrink-0 rounded-[16px] overflow-hidden border border-[#B6F36A]/10 bg-[#111711]">
                 <img
                   src={mascot}
                   className="w-full h-full object-cover"
@@ -98,7 +96,7 @@ export const SettingsPage = () => {
                             Username: false,
                           })
                         }
-                        className="text-[#6B8C80] hover:text-[#16FF6E] cursor-pointer transition-colors duration-200"
+                        className="text-[#A1AA9F] hover:text-[#B6F36A] cursor-pointer transition-colors duration-200"
                         size={18}
                       />
                     )
@@ -152,7 +150,7 @@ export const SettingsPage = () => {
                             Username: true,
                           })
                         }
-                        className="text-[#6B8C80] hover:text-[#16FF6E] cursor-pointer transition-colors duration-200"
+                        className="text-[#A1AA9F] hover:text-[#B6F36A] cursor-pointer transition-colors duration-200"
                         size={18}
                       />
                     )
@@ -206,7 +204,7 @@ export const SettingsPage = () => {
                             Username: false,
                           })
                         }
-                        className="text-[#6B8C80] hover:text-[#16FF6E] cursor-pointer transition-colors duration-200"
+                        className="text-[#A1AA9F] hover:text-[#B6F36A] cursor-pointer transition-colors duration-200"
                         size={18}
                       />
                     )
@@ -265,7 +263,7 @@ export const SettingsPage = () => {
                             Username: false,
                           })
                         }
-                        className="text-[#6B8C80] hover:text-[#16FF6E] cursor-pointer transition-colors duration-200"
+                        className="text-[#A1AA9F] hover:text-[#B6F36A] cursor-pointer transition-colors duration-200"
                         size={18}
                       />
                     )

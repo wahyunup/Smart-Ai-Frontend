@@ -29,26 +29,24 @@ export const ManageCompanyPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white 2xl:text-2xl md:text-xl mb-6">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-2xl md:text-xl mb-6">
           Kelola Perusahaan
         </h1>
 
         {/* ── Card container ── */}
         <div
-          className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
+          className="bg-[#0D120E] border border-white/[.08] rounded-xl
                       p-6 relative overflow-hidden"
         >
           {/* shimmer top line */}
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
           <h2 className="font-syne font-bold text-white 2xl:text-lg md:text-base mb-5">
             Daftar Perusahaan
           </h2>
 
           {/* ── Toolbar ── */}
-          <div className="flex justify-between items-center mb-5">
+          <div className="mb-5 flex w-full items-center">
             {/* <Button
               onclick={() => navigate("/superadmin/manage-company/create")}
               variant="primary"
@@ -56,11 +54,11 @@ export const ManageCompanyPage = () => {
             >
               + Tambah Perusahaan
             </Button> */}
-            <div className="2xl:w-96 md:w-72">
+            <div className="w-full max-w-sm">
               <Input
                 onchange={(e) => handleOnChange(e)}
                 icon={
-                  <Search className="2xl:size-[16px] md:size-[14px] text-[#6B8C80]" />
+                  <Search className="2xl:size-[16px] md:size-[14px] text-[#A1AA9F]" />
                 }
                 variant="primary"
                 placeholder="Cari Nama/ID Perusahaan..."
@@ -69,7 +67,7 @@ export const ManageCompanyPage = () => {
           </div>
 
           {/* ── Table ── */}
-          <div className="rounded-[14px] overflow-hidden border border-[#16FF6E]/[.07]">
+          <div className="rounded-[14px] overflow-hidden border border-white/[.08]">
             <TableHeaderList classname="grid-cols-6">
               <span>ID Perusahaan</span>
               <span>Nama Perusahaan</span>
@@ -96,17 +94,17 @@ export const ManageCompanyPage = () => {
               renderItem={(item) => {
                 return (
                   <React.Fragment key={item.company_id}>
-                    <span className="font-dm text-[#6B8C80] text-sm">
+                    <span className="font-dm text-[#A1AA9F] text-sm">
                       {item.company_code}
                     </span>
-                    <span className="font-dm text-[#E8F4F0] text-sm">
+                    <span className="font-dm text-[#E1E6DE] text-sm">
                       {item.company_name}
                     </span>
-                    <span className="font-dm text-[#6B8C80] text-sm">
+                    <span className="font-dm text-[#A1AA9F] text-sm">
                       {item.admin_name}
                     </span>
                     <Tooltip label={item.company_email}>
-                      <span className="font-dm text-[#6B8C80] text-sm inline-block truncate w-40">
+                      <span className="font-dm text-[#A1AA9F] text-sm inline-block truncate w-40">
                         {item.company_email}
                       </span>
                     </Tooltip>
@@ -119,7 +117,7 @@ export const ManageCompanyPage = () => {
                             {isLoadingToggle === item.company_id ? (
                               <button
                                 className="flex items-center justify-center gap-2
-                                           bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20
+                                           bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20
                                            font-dm font-medium text-xs
                                            w-fit rounded-full px-5 py-1.5 cursor-pointer"
                               >
@@ -135,10 +133,10 @@ export const ManageCompanyPage = () => {
                                   handleToogleStatus(item.company_id)
                                 }
                                 className="flex items-center gap-2
-                                           bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20
+                                           bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20
                                            font-dm font-medium text-xs
                                            w-fit rounded-full px-5 py-1.5 cursor-pointer
-                                           hover:bg-[#16FF6E]/15 transition-all duration-200"
+                                           hover:bg-[#B6F36A]/15 transition-all duration-200"
                               >
                                 Aktif <ChevronDown size={13} />
                               </button>
@@ -146,13 +144,13 @@ export const ManageCompanyPage = () => {
                             {isOpenStat === item.company_id && (
                               <div
                                 className="absolute z-10 mt-1 w-32
-                                            bg-[#0A1A20] border border-[#16FF6E]/20
+                                            bg-[#0D120E] border border-[#B6F36A]/20
                                             rounded-[10px] overflow-hidden
                                             shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                               >
                                 <button
-                                  className="w-full font-dm text-sm text-[#6B8C80]
-                                             hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05]
+                                  className="w-full font-dm text-sm text-[#A1AA9F]
+                                             hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05]
                                              px-4 py-2.5 text-left
                                              transition-colors duration-200 cursor-pointer"
                                   onClick={() => {
@@ -208,13 +206,13 @@ export const ManageCompanyPage = () => {
                                   )
                                 }
                                 className="absolute z-10 mt-1 w-32
-                                            bg-[#0A1A20] border border-[#16FF6E]/20
+                                            bg-[#0D120E] border border-[#B6F36A]/20
                                             rounded-[10px] overflow-hidden
                                             shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                               >
                                 <button
-                                  className="w-full font-dm text-sm text-[#6B8C80]
-                                             hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05]
+                                  className="w-full font-dm text-sm text-[#A1AA9F]
+                                             hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05]
                                              px-4 py-2.5 text-left
                                              transition-colors duration-200 cursor-pointer"
                                   onClick={() => {

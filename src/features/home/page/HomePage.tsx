@@ -74,7 +74,7 @@ const ParticleCanvas = () => {
         const alpha = t < 0.2 ? t / 0.2 : t > 0.8 ? (1 - t) / 0.2 : 1;
         ctx!.beginPath();
         ctx!.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(22,255,110,${alpha * 0.6})`;
+        ctx!.fillStyle = `rgba(182,243,106,${alpha * 0.6})`;
         ctx!.fill();
       },
     });
@@ -97,7 +97,7 @@ const ParticleCanvas = () => {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(22,255,110,${(1 - d / 120) * 0.15})`;
+            ctx.strokeStyle = `rgba(182,243,106,${(1 - d / 120) * 0.15})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -118,7 +118,7 @@ const ParticleCanvas = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-35"
+      className="fixed inset-0 w-full h-full pointer-events-none z-0 opacity-[.14]"
     />
   );
 };
@@ -126,20 +126,20 @@ const ParticleCanvas = () => {
 /* ─── Glow orbs ─── */
 const GlowOrbs = () => (
   <>
-    <div className="fixed top-[10%] -left-[5%] w-[400px] h-[400px] rounded-full bg-[#16FF6E]/[.04] blur-[80px] pointer-events-none z-0" />
-    <div className="fixed top-[40%] -right-[10%] w-[500px] h-[500px] rounded-full bg-[#09E86E]/[.03] blur-[80px] pointer-events-none z-0" />
-    <div className="fixed bottom-[20%] left-[30%] w-[300px] h-[300px] rounded-full bg-[#16FF6E]/[.03] blur-[80px] pointer-events-none z-0" />
+    <div className="fixed top-[10%] -left-[5%] z-0 h-[400px] w-[400px] rounded-full bg-[#B6F36A]/[.025] blur-[100px] pointer-events-none" />
+    <div className="fixed top-[40%] -right-[10%] z-0 h-[500px] w-[500px] rounded-full bg-[#B6F36A]/[.02] blur-[110px] pointer-events-none" />
+    <div className="fixed bottom-[20%] left-[30%] z-0 h-[300px] w-[300px] rounded-full bg-[#B6F36A]/[.015] blur-[100px] pointer-events-none" />
   </>
 );
 
 /* ─── Section divider ─── */
 const Divider = () => (
-  <div className="h-px bg-gradient-to-r from-transparent via-[#16FF6E]/10 to-transparent max-w-[1100px] mx-auto" />
+  <div className="mx-auto h-px max-w-[1100px] bg-gradient-to-r from-transparent via-white/[.08] to-transparent" />
 );
 
 const HomePage = () => {
   return (
-    <div className="bg-[#040B0E] min-h-screen">
+    <div className="min-h-screen bg-[#090C09]">
       {/* Background effects */}
       <ParticleCanvas />
       <GlowOrbs />

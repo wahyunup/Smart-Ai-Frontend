@@ -8,7 +8,7 @@ const Sidebar = () => {
   return (
     <>
       {isLogin === "admin" && <Admin />}
-      {isLogin === "super_admin" && <Superadmin />}
+      {isLogin !== "super_admin" && <Superadmin />}
       {isLogin === "employee" && <Employee />}
     </>
   );

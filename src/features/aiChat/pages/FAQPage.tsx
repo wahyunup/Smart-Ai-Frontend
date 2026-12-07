@@ -9,22 +9,20 @@ export const FAQPage = () => {
 
   return (
     <MainLayout>
-      <div className="md:p-10 p-5 flex flex-col gap-8">
+      <div className="mx-auto flex max-w-[1080px] flex-col gap-8 px-5 py-8 md:px-10 md:py-12">
         {/* ── Header ── */}
-        <div className="text-center flex flex-col gap-4 max-w-[600px] mx-auto w-full">
+        <div className="mx-auto flex w-full max-w-[640px] flex-col gap-4 text-center">
           {/* section tag */}
           <div
-            className="inline-flex items-center gap-2 font-dm text-[12px] uppercase tracking-[.1em]
-                        bg-[#16FF6E]/[.07] border border-[#16FF6E]/[.18]
-                        text-[#16FF6E] px-4 py-1.5 rounded-full mx-auto"
+            className="mx-auto inline-flex items-center gap-2 rounded-md border border-[#B6F36A]/20 bg-[#B6F36A]/[.06] px-3 py-2 font-dm text-[10px] uppercase tracking-[.14em] text-[#B6F36A]"
           >
             Pusat Bantuan
           </div>
 
-          <h1 className="font-syne font-extrabold text-white text-2xl">
+          <h1 className="font-syne text-3xl font-semibold tracking-tight text-[#F1F4EF]">
             Pusat Bantuan Smart AI
           </h1>
-          <p className="font-dm text-[#6B8C80] text-sm">
+          <p className="font-dm text-sm leading-6 text-[#A1AA9F]">
             Temukan jawaban cepat untuk pertanyaan umum mengenai penggunaan
             Chatbot.
           </p>
@@ -41,14 +39,10 @@ export const FAQPage = () => {
 
         {/* ── FAQ list card ── */}
         <div
-          className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      rounded-[20px] md:p-6 p-4 flex flex-col gap-3 overflow-hidden
-                      max-w-[800px] mx-auto w-full"
+          className="relative mx-auto flex w-full max-w-[840px] flex-col gap-3 overflow-hidden rounded-xl border border-white/[.09] bg-[#0D120E] p-4 md:p-6"
         >
           {/* shimmer top */}
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
-          <h2 className="font-syne font-bold text-white md:text-xl text-lg text-center mb-2">
+          <h2 className="mb-2 text-center font-syne text-lg font-semibold text-[#E1E6DE] md:text-xl">
             Pertanyaan
           </h2>
 
@@ -62,7 +56,7 @@ export const FAQPage = () => {
             ))
           ) : (
             <div className="flex items-center justify-center py-10">
-              <p className="font-dm text-[#6B8C80] text-sm">
+              <p className="font-dm text-sm text-[#A1AA9F]">
                 Tidak ditemukan FAQ yang sesuai.
               </p>
             </div>

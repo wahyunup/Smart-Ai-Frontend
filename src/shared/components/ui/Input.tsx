@@ -21,15 +21,17 @@ const Input = ({
   return (
     <div
       className={`flex ${
-        labelLayout === "inline" ? "flex-row items-center" : "flex-col"
+        labelLayout === "inline"
+          ? "flex-col sm:flex-row sm:items-center"
+          : "flex-col"
       } gap-2 w-full ${classname}`}
     >
       {/* ── Label ── */}
       {label ? (
         <label
           htmlFor={htmlFor}
-          className={`font-dm font-medium text-[#6B8C80] 2xl:text-sm md:text-xs ${
-            labelLayout === "inline" ? "w-33" : ""
+          className={`font-dm font-medium text-[#A1AA9F] 2xl:text-sm md:text-xs ${
+            labelLayout === "inline" ? "sm:w-33 sm:shrink-0" : ""
           }`}
         >
           {label}
@@ -39,25 +41,25 @@ const Input = ({
       {/* ── Input wrapper ── */}
       <div
         className={clsx(
-          "group flex gap-3 w-full transition-all duration-200",
+          "group input-shell flex gap-3 w-full transition-all duration-200",
           iconPosition === "right" && "flex-row-reverse",
           // primary
           variant === "primary" &&
-            "bg-[#0D1F27] border border-[#16FF6E]/[.10] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 focus-within:border-[#16FF6E]/40 focus-within:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]",
+            "bg-[#111711] border border-white/[.09] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 focus-within:border-[#B6F36A]/45",
           // secondary
           variant === "secondary" &&
-            "bg-[#0D1F27] border border-white/[.08] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 focus-within:border-[#16FF6E]/30 focus-within:shadow-[0_0_0_3px_rgba(22,255,110,0.05)]",
+            "bg-[#111711] border border-white/[.08] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 focus-within:border-[#B6F36A]/35",
           // third
           variant === "third" &&
-            "bg-[#0A1A20] border border-white/[.06] rounded-full px-4 2xl:py-3 md:py-2.5 py-3 focus-within:border-[#16FF6E]/30",
+            "bg-[#111711] border border-white/[.10] rounded-[10px] px-4 2xl:py-4 md:py-3 py-3.5 focus-within:border-[#B6F36A]/45",
           // disable
           variant === "disable" &&
-            "bg-[#071219] border border-white/[.04] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 opacity-50 cursor-not-allowed",
+            "bg-[#0B0F0B] border border-white/[.04] rounded-[10px] px-4 2xl:py-3 md:py-2.5 py-3 opacity-50 cursor-not-allowed",
         )}
       >
         {/* icon */}
         {icon && (
-          <span className="text-[#6B8C80] flex items-center shrink-0">
+          <span className="text-[#879184] flex items-center shrink-0">
             {icon}
           </span>
         )}
@@ -73,8 +75,8 @@ const Input = ({
           placeholder={placeholder}
           className="w-full bg-transparent outline-none font-dm
                      2xl:text-sm md:text-xs text-sm
-                     text-[#E8F4F0]
-                     placeholder:text-[#6B8C80]/60
+                     text-[#E1E6DE]
+                     placeholder:text-[#879184]
                      2xl:placeholder:text-sm md:placeholder:text-xs
                      disabled:cursor-not-allowed"
         />
@@ -83,7 +85,7 @@ const Input = ({
         {name?.startsWith("password") || name === "confirmPassword" ? (
           <button
             type="button"
-            className="cursor-pointer shrink-0 flex items-center text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+            className="cursor-pointer shrink-0 flex items-center text-[#879184] hover:text-[#B6F36A] transition-colors duration-200"
             onClick={tooglePassword}
           >
             {showPassword ? (

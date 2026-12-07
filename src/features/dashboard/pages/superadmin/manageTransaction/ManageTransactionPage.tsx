@@ -27,23 +27,23 @@ export const ManageTransactionPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-6">
+      <div className="px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-6">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white 2xl:text-2xl md:text-xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-2xl md:text-xl">
           Manajemen Riwayat Transaksi
         </h1>
 
         {/* ── Sub navigation tabs ── */}
-        <div className="flex gap-1 border-b border-[#16FF6E]/[.07]">
+        <div className="flex gap-1 overflow-x-auto border-b border-white/[.08]">
           {subNavigate.map((nav) => (
             <button
               key={nav.name}
               onClick={() => setIsActive(nav.name)}
-              className={`px-5 py-3 font-dm font-medium 2xl:text-base md:text-sm cursor-pointer transition-all duration-200
+              className={`whitespace-nowrap px-5 py-3 font-dm font-medium 2xl:text-base md:text-sm cursor-pointer transition-colors duration-200
                           ${
                             isActive === nav.name
-                              ? "text-[#16FF6E] border-b-2 border-[#16FF6E]"
-                              : "text-[#6B8C80] hover:text-[#E8F4F0]"
+                              ? "text-[#B6F36A] border-b-2 border-[#B6F36A]"
+                              : "text-[#A1AA9F] hover:text-[#E1E6DE]"
                           }`}
             >
               {nav.name}
@@ -54,31 +54,30 @@ export const ManageTransactionPage = () => {
         {isActive === "Riwayat Transaksi" ? (
           /* ── Transaction history ── */
           <div
-            className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
+            className="bg-[#0D120E] border border-white/[.08] rounded-xl
                         p-6 relative overflow-hidden"
           >
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
             <h2 className="font-syne font-bold text-white 2xl:text-lg mb-5">
               Riwayat Pembayaran Pro & Top Up (Otomatis iPaymu)
             </h2>
-            <div className="rounded-[14px] overflow-hidden border border-[#16FF6E]/[.07]">
-              <TableHeaderList classname="grid-cols-6 bg-[#16FF6E]/[.05]">
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+            <div className="rounded-[14px] overflow-hidden border border-white/[.08]">
+              <TableHeaderList classname="grid-cols-6 bg-[#B6F36A]/[.05]">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   ID Transaksi
                 </span>
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   Nama Perusahaan
                 </span>
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   Tipe Pembelian
                 </span>
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   Nominal
                 </span>
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   Tanggal Bayar
                 </span>
-                <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+                <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                   Status
                 </span>
               </TableHeaderList>
@@ -96,31 +95,31 @@ export const ManageTransactionPage = () => {
                   const convertDate = formatDate(item.created_at);
                   return (
                     <>
-                      <span className="font-dm text-[#6B8C80] text-sm">
+                      <span className="font-dm text-[#A1AA9F] text-sm">
                         {item.payment_reference}
                       </span>
-                      <span className="font-dm text-[#E8F4F0] text-sm">
+                      <span className="font-dm text-[#E1E6DE] text-sm">
                         {item.company_name}
                       </span>
-                      <span className="font-dm text-[#6B8C80] text-sm">
+                      <span className="font-dm text-[#A1AA9F] text-sm">
                         {item.type}
                       </span>
-                      <span className="font-dm text-[#E8F4F0] text-sm">
+                      <span className="font-dm text-[#E1E6DE] text-sm">
                         {convertAmount}
                       </span>
-                      <span className="font-dm text-[#6B8C80] text-sm">
+                      <span className="font-dm text-[#A1AA9F] text-sm">
                         {convertDate}
                       </span>
                       <div className="flex justify-center">
                         <span
                           className={`font-dm font-medium text-xs uppercase px-4 py-1.5 rounded-full ${
                             item.status === "paid"
-                              ? "bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20"
+                              ? "bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20"
                               : item.status === "expired"
                                 ? "bg-red-500/10 text-red-400 border border-red-500/20"
                                 : item.status === "pending_payment"
                                   ? "bg-yellow-400/10 text-yellow-400 border border-yellow-400/20"
-                                  : "bg-white/5 text-[#6B8C80] border border-white/10"
+                                  : "bg-white/5 text-[#A1AA9F] border border-white/10"
                           }`}
                         >
                           {item.status}
@@ -135,10 +134,9 @@ export const ManageTransactionPage = () => {
         ) : (
           /* ── Pricing settings ── */
           <div
-            className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
+            className="bg-[#0D120E] border border-white/[.08] rounded-xl
                         p-6 relative overflow-hidden"
           >
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
             <h2 className="font-syne font-bold text-white text-lg mb-6">
               Atur Harga Dasar Produk
             </h2>
@@ -200,7 +198,7 @@ export const ManageTransactionPage = () => {
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Button>
-              <p className="font-dm text-xs text-[#6B8C80]">
+              <p className="font-dm text-xs text-[#A1AA9F]">
                 Terakhir diubah oleh Super Admin pada {date}
               </p>
             </div>

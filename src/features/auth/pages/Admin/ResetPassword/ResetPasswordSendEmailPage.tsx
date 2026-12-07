@@ -15,7 +15,7 @@ export const ResetPasswordSendEmailPage = () => {
         headingAuth="Pemulihan Akun SmartAI"
         subHeadingAuth="Masukkan alamat email akun Anda, kami akan mengirimkan link untuk mereset password."
         formContent={
-          <div className="md:w-100 w-90">
+          <div className="w-full max-w-[400px]">
             <Input
               label="Email"
               placeholder="Masukan Email"
@@ -30,7 +30,7 @@ export const ResetPasswordSendEmailPage = () => {
           </div>
         }
         footerContent={
-          <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+          <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
             {isLoading ? (
               <Button
                 variant="primary"

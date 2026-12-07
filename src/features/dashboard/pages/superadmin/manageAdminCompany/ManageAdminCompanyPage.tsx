@@ -26,56 +26,54 @@ export const ManageAdminCompanyPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
-        <h1 className="font-syne font-extrabold text-white 2xl:text-2xl md:text-xl mb-6">
+      <div className="px-4 py-6 sm:px-6 lg:px-8">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-2xl md:text-xl mb-6">
           Kelola Admin Perusahaan
         </h1>
 
         {/* ── Card container ── */}
         <div
-          className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
+          className="bg-[#0D120E] border border-white/[.08] rounded-xl
                       p-6 relative overflow-hidden"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
           <h2 className="font-syne font-bold text-white 2xl:text-lg md:text-base mb-5">
             Daftar Admin Perusahaan
           </h2>
 
-          <div className="flex justify-between items-center mb-5">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Button
               onclick={() =>
                 navigate("/superadmin/manage-admin-company/create")
               }
               variant="primary"
-              classname="2xl:w-52 2xl:py-3 md:w-40 md:py-2.5 rounded-[10px] font-dm text-sm"
+              classname="w-full rounded-[10px] py-2.5 font-dm text-sm sm:w-40"
             >
               + Tambah Admin
             </Button>
-            <div className="w-80">
+            <div className="w-full sm:w-80">
               <Input
-                icon={<Search size={16} className="text-[#6B8C80]" />}
+                icon={<Search size={16} className="text-[#A1AA9F]" />}
                 variant="primary"
                 placeholder="Cari Nama/ID Admin Perusahaan..."
               />
             </div>
           </div>
 
-          <div className="rounded-[14px] overflow-hidden border border-[#16FF6E]/[.07]">
-            <TableHeaderList classname="grid-cols-6 bg-[#16FF6E]/[.05]">
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+          <div className="rounded-[14px] overflow-hidden border border-white/[.08]">
+            <TableHeaderList classname="grid-cols-6 bg-[#B6F36A]/[.05]">
+              <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                 ID Admin
               </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+              <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                 Nama Admin
               </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+              <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                 Email Admin
               </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+              <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                 Perusahaan
               </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+              <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
                 Status Akun
               </span>
             </TableHeaderList>
@@ -99,18 +97,18 @@ export const ManageAdminCompanyPage = () => {
               renderItem={(item) => {
                 return (
                   <>
-                    <span className="font-dm text-[#6B8C80] text-sm">
+                    <span className="font-dm text-[#A1AA9F] text-sm">
                       {item.company_id}
                     </span>
-                    <span className="font-dm text-[#E8F4F0] text-sm">
+                    <span className="font-dm text-[#E1E6DE] text-sm">
                       {item.name}
                     </span>
                     <Tooltip label={item.username}>
-                      <span className="font-dm text-[#6B8C80] text-sm w-40 truncate inline-block">
+                      <span className="font-dm text-[#A1AA9F] text-sm w-40 truncate inline-block">
                         {item.username}
                       </span>
                     </Tooltip>
-                    <span className="font-dm text-[#6B8C80] text-sm">
+                    <span className="font-dm text-[#A1AA9F] text-sm">
                       {item.company_id}
                     </span>
                     <div className="relative">
@@ -119,22 +117,22 @@ export const ManageAdminCompanyPage = () => {
                           <button
                             onClick={() => handleToogleStatus(item.id)}
                             className="flex gap-2 items-center justify-between
-                                       bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20
+                                       bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20
                                        font-dm font-medium text-xs
                                        w-fit rounded-full px-5 py-1.5 cursor-pointer
-                                       hover:bg-[#16FF6E]/15 transition-all duration-200"
+                                       hover:bg-[#B6F36A]/15 transition-all duration-200"
                           >
                             Aktif <ChevronDown size={13} />
                           </button>
                           {isOpenStat === item.id && (
                             <div
                               className="absolute z-10 mt-1 w-32
-                                          bg-[#0A1A20] border border-[#16FF6E]/20
+                                          bg-[#0D120E] border border-[#B6F36A]/20
                                           rounded-[10px] overflow-hidden
                                           shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                             >
                               <button
-                                className="w-full font-dm text-sm text-[#6B8C80] hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
+                                className="w-full font-dm text-sm text-[#A1AA9F] hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
                                 onClick={() => {
                                   handleStatUser(item.id, item.is_active);
                                   setIsOpenStat(null);
@@ -160,7 +158,7 @@ export const ManageAdminCompanyPage = () => {
                           {isOpenStat === item.id && (
                             <div
                               className="absolute z-10 mt-1 w-32
-                                          bg-[#0A1A20] border border-[#16FF6E]/20
+                                          bg-[#0D120E] border border-[#B6F36A]/20
                                           rounded-[10px] overflow-hidden
                                           shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                               onClick={() =>
@@ -168,7 +166,7 @@ export const ManageAdminCompanyPage = () => {
                               }
                             >
                               <button
-                                className="w-full font-dm text-sm text-[#6B8C80] hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
+                                className="w-full font-dm text-sm text-[#A1AA9F] hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
                                 onClick={() => {
                                   handleStatUser(item.id, item.is_active);
                                   setIsOpenStat(null);

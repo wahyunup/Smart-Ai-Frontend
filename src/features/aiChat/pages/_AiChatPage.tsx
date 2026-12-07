@@ -1,4 +1,4 @@
-import { CircleArrowUp, Sparkles } from "lucide-react";
+import { ArrowUpRight, CircleArrowUp } from "lucide-react";
 import Input from "../../../shared/components/ui/Input";
 import MainLayout from "../../../shared/layouts/MainLayout";
 import { Icon } from "@iconify/react";
@@ -17,33 +17,28 @@ export const AiChatPage = () => {
 
   return (
     <MainLayout>
-      <div className="md:flex md:justify-center md:items-center fixed md:w-screen h-full">
+      <div className="relative flex min-h-full items-center overflow-x-hidden overflow-y-auto px-5 py-8 md:px-12 md:py-10">
         <form
           onSubmit={handleSumbit}
-          className="2xl:w-[1000px] md:w-[800px] flex flex-col md:justify-center h-full px-5"
+          className="relative z-10 mx-auto flex w-full max-w-[900px] flex-col"
         >
-          <div className="flex flex-col items-center gap-8 md:mt-0 mt-60">
-            {/* ── Brand badge ── */}
-            <div
-              className="inline-flex items-center gap-2 font-dm
-                         bg-[#16FF6E]/[.07] border border-[#16FF6E]/20
-                         rounded-full px-4 py-1.5
-                         text-[#16FF6E] text-[12px]"
-            >
-              <Sparkles size={12} />
-              ORBIT Assistant
+          <div className="w-full max-w-[760px]">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="h-px w-7 bg-[#B6F36A]" />
+              <span className="font-dm text-[10px] uppercase tracking-[.16em] text-[#A1AA9F]">
+                Dokumen perusahaan
+              </span>
             </div>
 
-            {/* ── Heading ── */}
-            <h1
-              className="font-syne font-extrabold text-white text-center
-                         2xl:text-4xl md:text-3xl text-xl leading-tight"
-            >
-              Apa yang sedang anda pikirkan hari ini?
+            <h1 className="max-w-[620px] font-syne text-[clamp(30px,4.2vw,48px)] font-semibold leading-[1.12] tracking-[-.04em] text-[#F1F4EF]">
+              Apa yang ingin Anda ketahui?
             </h1>
+            <p className="mt-3 max-w-[540px] font-dm text-sm leading-6 text-[#A1AA9F]">
+              Cari jawaban dari dokumen perusahaan. Tanyakan tentang kebijakan,
+              prosedur, atau proyek tim.
+            </p>
 
-            {/* ── Desktop input ── */}
-            <div className="w-full md:block hidden">
+            <div className="mt-6 hidden w-full md:block">
               <Input
                 variant="third"
                 type="text"
@@ -57,14 +52,15 @@ export const AiChatPage = () => {
                       icon="line-md:loading-loop"
                       width="20"
                       height="20"
-                      className="text-[#16FF6E]"
+                      className="text-[#B6F36A]"
                     />
                   ) : (
-                    <button type="submit">
-                      <CircleArrowUp
-                        className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
-                        size={20}
-                      />
+                    <button
+                      type="submit"
+                      aria-label="Kirim pertanyaan"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-[#B6F36A] text-[#11150D] transition-colors hover:bg-[#C7FF7B] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6F36A]"
+                    >
+                      <CircleArrowUp size={19} />
                     </button>
                   )
                 }
@@ -74,25 +70,27 @@ export const AiChatPage = () => {
               />
             </div>
 
-            {/* ── Quick topic pills ── */}
-            <div className="flex flex-col items-center gap-4 w-full">
-              <p className="font-dm text-sm text-[#6B8C80]">
-                Topik Cepat Sesuai Peran Anda:
-              </p>
-              <div className="flex flex-wrap gap-2.5 justify-center max-w-[640px]">
+            <div className="mt-8 w-full border-t border-white/[.08]">
+              <div className="flex items-center justify-between gap-4 py-3">
+                <p className="font-dm text-[10px] uppercase tracking-[.14em] text-[#A1AA9F]">
+                  Pertanyaan pembuka
+                </p>
+                <p className="font-dm text-[10px] uppercase tracking-[.1em] text-[#657061]">
+                  Pilih untuk memulai
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
                 {defaultMessage.map((message, i) =>
                   isLoadingDefaultValue === i ? (
                     <button
                       key={i}
-                      className="flex items-center justify-center
-                                 bg-[#16FF6E]/10 border border-[#16FF6E]/20
-                                 px-5 py-2.5 rounded-full cursor-pointer"
+                      className="flex min-h-12 items-center border-t border-white/[.08] py-3"
                     >
                       <Icon
                         icon="line-md:loading-loop"
                         width="18"
                         height="18"
-                        className="text-[#16FF6E]"
+                        className="text-[#B6F36A]"
                       />
                     </button>
                   ) : (
@@ -102,13 +100,18 @@ export const AiChatPage = () => {
                       onClick={() =>
                         handleSubmitDefaultValue(message.message, i)
                       }
-                      className="font-dm 2xl:text-sm text-xs text-[#6B8C80]
-                                 bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                                 px-5 py-2.5 rounded-full cursor-pointer
-                                 hover:border-[#16FF6E]/25 hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05]
-                                 transition-all duration-200 text-wrap text-center"
+                      className="group flex min-h-12 w-full cursor-pointer items-start gap-4 border-t border-white/[.08] py-3 text-left transition-colors duration-200 hover:border-[#B6F36A]/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B6F36A]"
                     >
-                      {message.message}
+                      <span className="pt-0.5 font-dm text-[10px] tabular-nums text-[#657061] transition-colors group-hover:text-[#B6F36A]">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span className="flex-1 font-dm text-sm leading-5 text-[#C2CBBE] transition-colors group-hover:text-[#F1F4EF]">
+                        {message.message}
+                      </span>
+                      <ArrowUpRight
+                        size={15}
+                        className="mt-0.5 shrink-0 text-[#657061] transition-colors group-hover:text-[#B6F36A]"
+                      />
                     </button>
                   ),
                 )}
@@ -116,15 +119,11 @@ export const AiChatPage = () => {
             </div>
           </div>
 
-          {/* ── Mobile input bar ── */}
-          <div
-            className="w-full md:hidden p-4 fixed bottom-0 left-0 right-0
-                        bg-[#040B0E] border-t border-[#16FF6E]/[.07]"
-          >
+          <div className="fixed inset-x-0 bottom-0 z-20 border-t border-white/[.08] bg-[#090C09]/95 p-4 backdrop-blur md:hidden">
             <Input
               variant="third"
               type="text"
-              htmlFor="message"
+              htmlFor="message-mobile"
               name="message"
               value={value}
               onchange={handleOnChange}
@@ -134,13 +133,10 @@ export const AiChatPage = () => {
                     icon="line-md:loading-loop"
                     width="18"
                     height="18"
-                    className="text-[#16FF6E]"
+                    className="text-[#B6F36A]"
                   />
                 ) : (
-                  <CircleArrowUp
-                    className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
-                    size={18}
-                  />
+                  <CircleArrowUp size={19} className="text-[#B6F36A]" />
                 )
               }
               placeholder="Tanyakan apa saja terkait perusahaan"

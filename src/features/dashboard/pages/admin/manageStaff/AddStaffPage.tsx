@@ -24,17 +24,17 @@ export const AddStafPage = () => {
 
   /* shared upload area */
   const UploadArea = ({ preview }: { preview: string | null }) => (
-    <div className="flex items-center gap-8">
-      <span className="font-dm font-medium text-[#6B8C80] text-sm shrink-0">
+    <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+      <span className="w-full shrink-0 font-dm text-sm font-medium text-[#A1AA9F] sm:w-40">
         Unggah photo profile
       </span>
       <label
         htmlFor="profile_picture_file"
         className="flex flex-col items-center justify-center gap-3
-                   w-full h-36 rounded-[14px] cursor-pointer
-                   border border-dashed border-[#16FF6E]/20
-                   bg-[#0D1F27]
-                   hover:border-[#16FF6E]/40 hover:bg-[#0D1F27]/80
+                   h-32 w-full rounded-[14px] cursor-pointer sm:h-36
+                   border border-dashed border-[#B6F36A]/20
+                   bg-[#111711]
+                   hover:border-[#B6F36A]/40 hover:bg-[#111711]/80
                    transition-all duration-200 overflow-hidden"
       >
         {preview ? (
@@ -45,8 +45,8 @@ export const AddStafPage = () => {
           />
         ) : (
           <>
-            <UploadCloud size={24} className="text-[#16FF6E]" />
-            <span className="font-dm text-sm text-[#6B8C80]">
+            <UploadCloud size={24} className="text-[#B6F36A]" />
+            <span className="font-dm text-sm text-[#A1AA9F]">
               Klik untuk mengunggah
             </span>
           </>
@@ -64,19 +64,17 @@ export const AddStafPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="panel-form flex flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white text-3xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] text-3xl">
           Kelola Staff
         </h1>
 
         {/* ── Form card ── */}
         <div
-          className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      rounded-[20px] p-8 flex flex-col gap-6 overflow-hidden"
+          className="relative bg-[#0D120E] border border-white/[.08]
+                      rounded-xl p-5 flex flex-col gap-6 overflow-hidden sm:p-8"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
           <h2 className="font-syne font-bold text-white text-lg">
             {isCreatePage ? "Create Data Staff" : "Edit Data Staff"}
           </h2>
@@ -207,7 +205,7 @@ export const AddStafPage = () => {
         </div>
 
         {/* ── Action buttons ── */}
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <Button
             variant="cancel"
             classname="py-3 px-6 rounded-[10px]"

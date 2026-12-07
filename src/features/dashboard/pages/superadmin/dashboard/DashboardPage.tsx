@@ -29,30 +29,30 @@ export const DashboardSuperadminPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
         <div className="mb-8">
-          <h1 className="font-syne font-extrabold text-white 2xl:text-2xl md:text-xl">
+          <h1 className="font-syne text-2xl font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl">
             Selamat Datang Kembali, {decoded.name}!
           </h1>
-          <p className="font-dm text-[#6B8C80] 2xl:text-base md:text-sm mt-1">
+          <p className="mt-2 font-dm text-sm text-[#A1AA9F] 2xl:text-base">
             Ringkasan kinerja sistem SMART AI secara keseluruhan (Global
             Monitoring).
           </p>
         </div>
 
         {/* ── Breakdown cards ── */}
-        <div className="flex gap-4 mt-8">
+        <div className="mt-8 grid grid-cols-1 gap-4 @md:grid-cols-2 @5xl:grid-cols-4">
           <BreakDownCard
             icon={<Building2 size={22} />}
             count={breakdown.totalClientActive.active_company_admins}
             statCount={
               <>
-                <span className="text-[#16FF6E] flex items-center gap-1">
+                <span className="flex items-center gap-1 text-[#B6F36A]">
                   <TrendingUp size={13} />
                   {breakdown.totalClientActive.active_companies_this_month}
                 </span>
-                <span className="text-[#6B8C80]">klien aktif bulan ini</span>
+                <span className="text-[#A1AA9F]">klien aktif bulan ini</span>
               </>
             }
             title="Total Klien Aktif"
@@ -63,12 +63,12 @@ export const DashboardSuperadminPage = () => {
             statCount={
               <>
                 {breakdown.totalUser.user_wow_change_pct_status === "flat" ? (
-                  <span className="text-[#6B8C80] flex items-center gap-1">
+                  <span className="text-[#A1AA9F] flex items-center gap-1">
                     <span className="text-xl">~</span>
                     {breakdown.totalUser.user_wow_change_pct}%
                   </span>
                 ) : breakdown.totalUser.user_wow_change_pct_status === "up" ? (
-                  <span className="text-[#16FF6E] flex items-center gap-1">
+                  <span className="flex items-center gap-1 text-[#B6F36A]">
                     <TrendingUp size={13} />
                     {breakdown.totalUser.user_wow_change_pct}%
                   </span>
@@ -80,13 +80,13 @@ export const DashboardSuperadminPage = () => {
                   </span>
                 ) : null}
                 {breakdown.totalUser.user_wow_change_pct_status === "up" ? (
-                  <span className="text-[#6B8C80]">Naik dari minggu lalu</span>
+                  <span className="text-[#A1AA9F]">Naik dari minggu lalu</span>
                 ) : breakdown.totalUser.user_wow_change_pct_status ===
                   "down" ? (
-                  <span className="text-[#6B8C80]">Turun dari minggu lalu</span>
+                  <span className="text-[#A1AA9F]">Turun dari minggu lalu</span>
                 ) : breakdown.totalUser.user_wow_change_pct_status ===
                   "flat" ? (
-                  <span className="text-[#6B8C80]">Belum ada perubahan</span>
+                  <span className="text-[#A1AA9F]">Belum ada perubahan</span>
                 ) : null}
               </>
             }
@@ -100,11 +100,11 @@ export const DashboardSuperadminPage = () => {
                 {breakdown.totalDocument.completed_documents_change_status ===
                 "up" ? (
                   <>
-                    <div className="flex gap-1 items-center text-[#16FF6E]">
+                    <div className="flex items-center gap-1 text-[#B6F36A]">
                       <TrendingUp size={13} />
                       <span>{breakdown.totalDocument.completed}</span> Dok.
                     </div>
-                    <span className="text-[#6B8C80]">berhasil diproses</span>
+                    <span className="text-[#A1AA9F]">berhasil diproses</span>
                   </>
                 ) : breakdown.totalDocument
                     .completed_documents_change_status === "down" ? (
@@ -113,16 +113,16 @@ export const DashboardSuperadminPage = () => {
                       <TrendingDown size={13} />
                       <span>{breakdown.totalDocument.completed}</span> Dok.
                     </div>
-                    <span className="text-[#6B8C80]">berhasil diproses</span>
+                    <span className="text-[#A1AA9F]">berhasil diproses</span>
                   </>
                 ) : breakdown.totalDocument
                     .completed_documents_change_status === "flat" ? (
                   <>
-                    <div className="flex gap-1 items-center text-[#6B8C80]">
+                    <div className="flex gap-1 items-center text-[#A1AA9F]">
                       <span className="text-xl">~</span>
                       <span>{breakdown.totalDocument.completed}</span> Dok.
                     </div>
-                    <span className="text-[#6B8C80]">berhasil diproses</span>
+                    <span className="text-[#A1AA9F]">berhasil diproses</span>
                   </>
                 ) : null}
               </>
@@ -135,13 +135,13 @@ export const DashboardSuperadminPage = () => {
             statCount={
               <>
                 {breakdown.chatMonthly.chat_mom_change_pct_status === "flat" ? (
-                  <span className="text-[#6B8C80] flex items-center gap-1">
+                  <span className="text-[#A1AA9F] flex items-center gap-1">
                     <span className="text-xl">~</span>
                     {breakdown.chatMonthly.chat_mom_change_pct}%
                   </span>
                 ) : breakdown.chatMonthly.chat_mom_change_pct_status ===
                   "up" ? (
-                  <span className="text-[#16FF6E] flex items-center gap-1">
+                  <span className="flex items-center gap-1 text-[#B6F36A]">
                     <TrendingUp size={13} />
                     {breakdown.chatMonthly.chat_mom_change_pct}%
                   </span>
@@ -152,7 +152,7 @@ export const DashboardSuperadminPage = () => {
                     {breakdown.chatMonthly.chat_mom_change_pct}%
                   </span>
                 ) : null}
-                <span className="text-[#6B8C80]">dari bulan lalu</span>
+                <span className="text-[#A1AA9F]">dari bulan lalu</span>
               </>
             }
             title="Pertanyaan Bulan Ini"
@@ -160,16 +160,16 @@ export const DashboardSuperadminPage = () => {
         </div>
 
         {/* ── Charts ── */}
-        <div className="flex mt-7 gap-5">
+        <div className="mt-7 grid grid-cols-1 gap-5 @5xl:grid-cols-2">
           <BasicArea
             heading="Tren Pertanyaan Chatbot (Harian)"
-            color="#16FF6E"
+            color="#B6F36A"
             datas={chartDataChatDaily.map(Number)}
             days={daysChatDaily.map(String)}
           />
           <BasicArea
             heading="Statistik Pendaftaran Perusahaan (Mingguan)"
-            color="#4BFFB8"
+            color="#849D70"
             datas={chartDataCompanyRegist.map(Number)}
             days={daysCompanyRegist.map(String)}
           />
@@ -177,91 +177,79 @@ export const DashboardSuperadminPage = () => {
 
         {/* ── Activity table ── */}
         <div
-          className="mt-10 bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      rounded-[20px] p-8 relative overflow-hidden"
+          className="relative mt-10 overflow-hidden rounded-xl border border-white/[.09] bg-[#0D120E] p-5 md:p-7"
         >
-          {/* shimmer top line */}
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
-          <h2 className="font-syne font-bold text-white 2xl:text-xl md:text-lg mb-5">
+          <h2 className="mb-5 font-syne text-lg font-semibold text-[#F1F4EF] 2xl:text-xl">
             Aktivitas Penting Sistem Terbaru
           </h2>
 
-          <div className="overflow-hidden rounded-[14px] border border-[#16FF6E]/[.07]">
-            <TableHeaderList classname="grid-cols-5 bg-[#16FF6E]/[.05]">
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
-                Waktu (Timestamp)
-              </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
-                ID Aktor
-              </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
-                Aktivitas & Detail
-              </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
-                Perusahaan
-              </span>
-              <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
-                Tipe
-              </span>
-            </TableHeaderList>
-            <TableBody
-              classname="grid-cols-5"
-              data={dataTable}
-              isLoadingFetch={isLoadingFetch}
-              canAction={false}
-              renderItem={(item) => {
-                const typeText = item.activity_type_category.split("/")[0];
-                const convertDate = formatDate(item.timestamp, true);
-                return (
-                  <>
-                    <span className="font-dm text-[#6B8C80] text-center text-sm">
-                      {convertDate}
-                    </span>
-                    {item.user_id == null ? (
-                      <span className="font-dm text-[#6B8C80]/50 text-center text-sm italic">
-                        tidak diketahui
+          <div className="overflow-x-auto rounded-lg border border-white/[.08]">
+            <div className="min-w-[960px]">
+              <TableHeaderList classname="grid-cols-5">
+                <span>Waktu (Timestamp)</span>
+                <span>ID Aktor</span>
+                <span>Aktivitas & Detail</span>
+                <span>Perusahaan</span>
+                <span>Tipe</span>
+              </TableHeaderList>
+              <TableBody
+                classname="grid-cols-5"
+                data={dataTable}
+                isLoadingFetch={isLoadingFetch}
+                canAction={false}
+                renderItem={(item) => {
+                  const typeText = item.activity_type_category.split("/")[0];
+                  const convertDate = formatDate(item.timestamp, true);
+                  return (
+                    <>
+                      <span className="text-center font-dm text-sm text-[#879184]">
+                        {convertDate}
                       </span>
-                    ) : (
-                      <span className="font-dm text-[#E8F4F0] text-center text-sm">
-                        {item.user_id}
+                      {item.user_id == null ? (
+                        <span className="text-center font-dm text-sm italic text-[#879184]/70">
+                          tidak diketahui
+                        </span>
+                      ) : (
+                        <span className="text-center font-dm text-sm text-[#E1E6DE]">
+                          {item.user_id}
+                        </span>
+                      )}
+                      <span className="text-center font-dm text-sm text-[#879184]">
+                        {item.activity_description}
                       </span>
-                    )}
-                    <span className="font-dm text-[#6B8C80] text-center text-sm">
-                      {item.activity_description}
-                    </span>
-                    {item.company_name === null ? (
-                      <span className="font-dm text-[#6B8C80]/50 text-center text-sm italic">
-                        tidak ditemukan
-                      </span>
-                    ) : (
-                      <span className="font-dm text-[#E8F4F0] text-center text-sm">
-                        {item.company_name}
-                      </span>
-                    )}
-                    <div className="flex justify-center">
-                      <span
-                        className={`font-dm font-medium text-xs uppercase px-4 py-1.5 rounded-full ${
-                          typeText === "Login"
-                            ? "bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20"
-                            : typeText === "Data"
-                              ? "bg-yellow-400/10 text-yellow-400 border border-yellow-400/20"
-                              : typeText === "Error"
-                                ? "bg-red-500/10 text-red-400 border border-red-500/20"
-                                : typeText === "Proses "
-                                  ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                                  : "bg-white/5 text-[#6B8C80] border border-white/10"
-                        }`}
-                      >
-                        {typeText}
-                      </span>
-                    </div>
-                  </>
-                );
-              }}
-            />
-            <div className="flex justify-end mt-3 px-4 pb-3">
-              <button className="group flex items-center gap-2 font-dm font-medium text-sm text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200">
+                      {item.company_name === null ? (
+                        <span className="text-center font-dm text-sm italic text-[#879184]/70">
+                          tidak ditemukan
+                        </span>
+                      ) : (
+                        <span className="text-center font-dm text-sm text-[#E1E6DE]">
+                          {item.company_name}
+                        </span>
+                      )}
+                      <div className="flex justify-center">
+                        <span
+                          className={`rounded-md border px-3 py-1.5 font-dm text-[10px] font-medium uppercase tracking-wide ${
+                            typeText === "Login"
+                              ? "border-[#B6F36A]/20 bg-[#B6F36A]/[.08] text-[#B6F36A]"
+                              : typeText === "Data"
+                                ? "border-yellow-400/20 bg-yellow-400/10 text-yellow-300"
+                                : typeText === "Error"
+                                  ? "border-red-500/20 bg-red-500/10 text-red-400"
+                                  : typeText === "Proses "
+                                    ? "border-[#B6F36A]/20 bg-[#B6F36A]/[.07] text-[#B6F36A]"
+                                    : "border-white/10 bg-white/[.04] text-[#879184]"
+                          }`}
+                        >
+                          {typeText}
+                        </span>
+                      </div>
+                    </>
+                  );
+                }}
+              />
+            </div>
+            <div className="mt-3 flex justify-end px-4 pb-3">
+              <button className="group flex items-center gap-2 font-dm text-sm font-medium text-[#A1AA9F] transition-colors duration-200 hover:text-[#B6F36A]">
                 Lihat Semua Log & Aktivitas
                 <CircleArrowRight
                   size={16}

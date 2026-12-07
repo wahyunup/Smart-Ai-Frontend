@@ -29,28 +29,34 @@ export const DashboardAdminPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="mx-auto w-full max-w-[1600px] px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Welcome ── */}
-        <p className="font-dm text-[#6B8C80] 2xl:text-base md:text-sm mb-8">
-          Selamat Datang{" "}
-          <span className="text-[#E8F4F0] font-medium">{decoded.name}</span>,
-          Admin{" "}
-          <span className="text-[#16FF6E] font-medium">{decoded.company}</span>!
-        </p>
+        <div className="mb-8">
+          <h1 className="font-syne text-2xl font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl">
+            Selamat Datang, {decoded.name}
+          </h1>
+          <p className="mt-2 font-dm text-sm text-[#A1AA9F] 2xl:text-base">
+            Admin{" "}
+            <span className="font-medium text-[#B6F36A]">
+              {decoded.company}
+            </span>{" "}
+            · Ringkasan aktivitas dokumen dan chatbot.
+          </p>
+        </div>
 
         {/* ── Breakdown cards ── */}
-        <div className="flex w-full gap-4 mb-8">
+        <div className="mb-8 grid w-full grid-cols-1 gap-4 @md:grid-cols-2 @5xl:grid-cols-4">
           <BreakDownCard
             count={documentSummary.total_documents}
             title="Total Sumber Data"
             icon={<FolderClosed size={20} />}
             statCount={
               <>
-                <span className="text-[#16FF6E] flex items-center gap-1">
+                <span className="flex items-center gap-1 text-[#B6F36A]">
                   <TrendingUp size={13} />
                   {documentSummary.document_uploads_this_month}
                 </span>
-                <span className="text-[#6B8C80]">Unggahan Bulan Ini</span>
+                <span className="text-[#879184]">Unggahan Bulan Ini</span>
               </>
             }
           />
@@ -59,14 +65,16 @@ export const DashboardAdminPage = () => {
             title="Sedang Diproses"
             icon={<ClockFading size={20} />}
             statCount={
-              <span className="text-blue-400">Sisa Dalam Antrian</span>
+              <span className="text-[#879184]">Sisa Dalam Antrian</span>
             }
           />
           <BreakDownCard
             count={documentSummary.completed_documents}
             title="Dokumen Siap Jawab"
             icon={<CircleCheck size={20} />}
-            statCount={<span className="text-[#16FF6E]">Kesiapan Chatbot</span>}
+            statCount={
+              <span className="text-[#B6F36A]">Kesiapan Chatbot</span>
+            }
           />
           <BreakDownCard
             count={documentSummary.failed_documents}
@@ -77,15 +85,15 @@ export const DashboardAdminPage = () => {
         </div>
 
         {/* ── Charts ── */}
-        <div className="flex gap-5 mb-8">
+        <div className="mb-8 grid grid-cols-1 gap-5 @5xl:grid-cols-2">
           <BasicArea
-            color="#16FF6E"
+            color="#B6F36A"
             datas={dataChartWeekly.map(Number)}
             days={days.map(String)}
             heading="Pola Penggunaan Chatbot (Mingguan)"
           />
           <BasicArea
-            color="#4BFFB8"
+            color="#849D70"
             datas={dataChartMonthly.map(Number)}
             days={month.map(String)}
             heading="Tren Pengguna Aktif Chatbot (30 Hari)"
@@ -94,60 +102,56 @@ export const DashboardAdminPage = () => {
 
         {/* ── Recent documents table ── */}
         <div
-          className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      p-6 rounded-[20px] flex flex-col gap-5 overflow-hidden"
+          className="flex flex-col gap-5 overflow-hidden rounded-xl border border-white/[.09] bg-[#0D120E] p-5 md:p-6"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
-          <h2 className="font-syne font-bold text-white text-xl">
+          <h2 className="font-syne text-lg font-semibold text-[#F1F4EF] md:text-xl">
             Aktivitas Dokumen Terbaru
           </h2>
 
-          <div className="rounded-[14px] overflow-hidden border border-[#16FF6E]/[.07]">
-            <TableHeaderList classname="grid-cols-3">
-              <span>Judul</span>
-              <span>Status</span>
-              <span>Terakhir Diperbarui</span>
-            </TableHeaderList>
-            <TableBody
-              isLoadingFetch={isLoadingFetch}
-              classname="grid-cols-3"
-              data={recentDocuments}
-              canAction={false}
-              renderItem={(item) => {
-                const convertDate = formatDate(item.updated_at);
-                return (
-                  <>
-                    <span className="font-dm text-[#E8F4F0] text-sm">
-                      {item.title}
-                    </span>
-                    {item.status === "COMPLETED" ? (
-                      <div>
-                        <span
-                          className="font-dm font-medium text-xs uppercase
-                                     px-4 py-1.5 rounded-full
-                                     bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20"
-                        >
-                          {item.status}
+          <div className="overflow-x-auto rounded-lg border border-white/[.08]">
+            <div className="min-w-[700px]">
+              <TableHeaderList classname="grid-cols-[1.4fr_.8fr_1.2fr]">
+                <span>Judul</span>
+                <span>Status</span>
+                <span>Terakhir Diperbarui</span>
+              </TableHeaderList>
+              <TableBody
+                isLoadingFetch={isLoadingFetch}
+                classname="grid-cols-[1.4fr_.8fr_1.2fr]"
+                data={recentDocuments}
+                canAction={false}
+                renderItem={(item) => {
+                  const convertDate = formatDate(item.updated_at);
+                  return (
+                    <>
+                      <span className="font-dm text-[#E1E6DE] text-sm">
+                        {item.title}
+                      </span>
+                      {item.status === "COMPLETED" ? (
+                        <div>
+                          <span className="rounded-md border border-[#B6F36A]/20 bg-[#B6F36A]/[.08] px-3 py-1.5 font-dm text-[10px] font-medium uppercase tracking-wide text-[#B6F36A]">
+                            {item.status}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="font-dm text-sm text-[#879184]">
+                          —
                         </span>
-                      </div>
-                    ) : (
-                      <span className="font-dm text-[#6B8C80] text-sm">—</span>
-                    )}
-                    <span className="font-dm text-[#6B8C80] text-sm">
-                      {convertDate ? convertDate : "Belum ada update"}
-                    </span>
-                  </>
-                );
-              }}
-            />
+                      )}
+                      <span className="font-dm text-sm text-[#879184]">
+                        {convertDate ? convertDate : "Belum ada update"}
+                      </span>
+                    </>
+                  );
+                }}
+              />
+            </div>
           </div>
 
           <div className="flex justify-end">
             <button
               onClick={() => navigate("/admin/manage-documents")}
-              className="group flex items-center gap-2 font-dm font-medium text-sm
-                         text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+              className="group flex items-center gap-2 font-dm text-sm font-medium text-[#A1AA9F] transition-colors duration-200 hover:text-[#B6F36A]"
             >
               Lihat Semua Log & Aktivitas
               <CircleArrowRight

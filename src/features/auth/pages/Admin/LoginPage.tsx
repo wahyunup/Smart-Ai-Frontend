@@ -23,7 +23,7 @@ export const CompanyLoginPage = () => {
         headingAuth="Selamat Datang Kembali"
         subHeadingAuth="Masuk sebagai Administrator SmartAI."
         formContent={
-          <div className="md:w-100 w-90 flex flex-col gap-4">
+          <div className="flex w-full max-w-[400px] flex-col gap-4">
             <Input
               variant="primary"
               label="Email Perusahaan"
@@ -59,7 +59,7 @@ export const CompanyLoginPage = () => {
           </div>
         }
         footerContent={
-          <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+          <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
             {isLoading ? (
               <Button
                 variant="primary"

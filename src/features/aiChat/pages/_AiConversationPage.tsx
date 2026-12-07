@@ -24,25 +24,22 @@ export const AiConversationPage = () => {
     <MainLayout>
       <form
         onSubmit={(e) => handleSubmit(e)}
-        className="flex flex-col h-full md:px-20 px-5"
+        className="mx-auto flex h-full w-full max-w-[1040px] flex-col px-5 md:px-12"
       >
-        {/* ── Chat messages ── */}
-        <div className="flex flex-col gap-4 overflow-auto h-full 2xl:text-base md:text-sm md:mb-0 mb-22 py-6">
+        <div className="mx-auto flex min-h-0 w-full max-w-[780px] flex-1 flex-col gap-10 overflow-auto px-1 py-8 pb-32 md:pb-10 2xl:text-base md:text-sm">
           {isLoading ? (
-            /* Skeleton */
             <>
               {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="flex flex-col gap-3">
-                  <div className="flex justify-end">
+                <div key={i} className="flex flex-col gap-8">
+                  <div className="ml-auto flex w-full max-w-[78%] justify-end">
                     <div
-                      className="h-11 md:w-[600px] w-48 rounded-[20px] rounded-br-none
-                                  bg-[#16FF6E]/[.07] animate-pulse"
+                      className="h-12 w-[72%] animate-pulse border-r-2 border-[#B6F36A]/20 bg-white/[.03]"
                     />
                   </div>
-                  <div className="flex justify-start">
+                  <div className="w-full max-w-[92%] border-l border-white/[.10] pl-4 md:pl-5">
+                    <div className="mb-4 h-2 w-24 animate-pulse bg-white/[.06]" />
                     <div
-                      className="h-11 md:w-[600px] w-48 rounded-[20px] rounded-tl-none
-                                  bg-[#16FF6E]/[.04] animate-pulse"
+                      className="h-3 w-full animate-pulse bg-white/[.04] md:w-[82%]"
                     />
                   </div>
                 </div>
@@ -51,40 +48,25 @@ export const AiConversationPage = () => {
           ) : (
             chats.map((chat: { question: string; answer: string }, i) => (
               <React.Fragment key={i}>
-                {/* User bubble */}
-                <div className="flex justify-end">
-                  <p
-                    className="bg-green-950/50 border-green-700 border text-green-400
-                               font-dm text-xs md:text-sm
-                               px-5 py-3 rounded-[20px] rounded-br-none
-                               max-w-[75%] w-fit h-fit"
-                  >
+                <div className="ml-auto w-full max-w-[82%] md:max-w-[72%]">
+                  <p className="mb-2 text-right font-dm text-[10px] uppercase tracking-[.14em] text-[#7F897D]">
+                    Anda
+                  </p>
+                  <p className="border-r-2 border-[#B6F36A]/40 bg-[#111711]/70 px-4 py-3 text-right font-dm text-xs leading-6 text-[#E1E6DE] md:px-5 md:text-sm">
                     {chat.question}
                   </p>
                 </div>
 
-                {/* Bot bubble */}
                 <div className="flex justify-start">
                   {i === chats.length - 1 && isStreaming && !chat.answer ? (
-                    /* Thinking indicator */
-                    <div
-                      className="flex items-center gap-2
-                                  bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                                  px-4 py-2.5 rounded-[20px] rounded-tl-none"
-                    >
-                      <p className="font-dm text-sm text-[#6B8C80] animate-pulse">
-                        Orbit sedang berfikir ✨
+                    <div className="flex items-center gap-3 border-l border-[#B6F36A]/35 py-2 pl-4 md:pl-5">
+                      <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#B6F36A]" />
+                      <p className="font-dm text-xs uppercase tracking-[.12em] text-[#A1AA9F]">
+                        Sedang menyiapkan jawaban
                       </p>
                     </div>
                   ) : chats.length > 0 && !chat.answer ? (
-                    /* Error state */
-                    <div
-                      className="flex items-center gap-2
-                                  bg-yellow-400/[.07] border border-yellow-400/20
-                                  text-yellow-400
-                                  font-dm text-sm
-                                  py-2.5 px-4 rounded-[20px] rounded-tl-none"
-                    >
+                    <div className="flex items-center gap-2 border-l-2 border-amber-300/40 py-2 pl-4 font-dm text-sm text-amber-100 md:pl-5">
                       <CircleAlert size={16} className="shrink-0" />
                       <p>
                         Mohon maaf, saya belum dapat menanggapi hal tersebut
@@ -92,51 +74,48 @@ export const AiConversationPage = () => {
                       </p>
                     </div>
                   ) : (
-                    /* Answer bubble */
-                    <div
-                      className="bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                                  font-dm text-xs md:text-sm
-                                  px-5 py-3 rounded-[20px] rounded-tl-none
-                                  max-w-[75%] prose prose-invert
-                                  wrap-anywhere text-justify"
-                    >
-                      <ReactMarkDown
-                        components={{
-                          h1: ({ children }) => (
-                            <h1 className="md:text-2xl font-syne font-bold text-white">
-                              {children}
-                            </h1>
-                          ),
-                          p: ({ children }) => (
-                            <p className="text-[#E8F4F0]">{children}</p>
-                          ),
-                          ol: ({ children }) => (
-                            <ol className="list-decimal ml-6 mb-3 text-[#E8F4F0]">
-                              {children}
-                            </ol>
-                          ),
-                          li: ({ children }) => (
-                            <li className="mb-1 text-[#E8F4F0]">{children}</li>
-                          ),
-                          code: ({ children }) => (
-                            <code
-                              className="px-2 py-0.5 rounded text-sm
-                                         bg-[#16FF6E]/[.08] text-[#16FF6E]
-                                         border border-[#16FF6E]/15"
-                            >
-                              {children}
-                            </code>
-                          ),
-                          strong: ({ children }) => (
-                            <strong className="text-[#16FF6E] font-semibold">
-                              {children}
-                            </strong>
-                          ),
-                        }}
-                        remarkPlugins={[remarkGfm]}
-                      >
-                        {chat.answer}
-                      </ReactMarkDown>
+                    <div className="w-full max-w-[92%] border-l border-white/[.10] pl-4 md:pl-5">
+                      <div className="mb-3 flex items-center gap-3">
+                        <span className="h-px w-4 bg-[#B6F36A]/70" />
+                        <p className="font-dm text-[10px] uppercase tracking-[.14em] text-[#7F897D]">
+                          Jawaban
+                        </p>
+                      </div>
+                      <div className="prose prose-invert max-w-none overflow-hidden font-dm text-xs leading-7 text-[#C9D0C6] md:text-sm">
+                        <ReactMarkDown
+                          components={{
+                            h1: ({ children }) => (
+                              <h1 className="font-syne text-xl font-semibold text-[#F1F4EF] md:text-2xl">
+                                {children}
+                              </h1>
+                            ),
+                            p: ({ children }) => (
+                              <p className="my-2 text-[#C9D0C6]">{children}</p>
+                            ),
+                            ol: ({ children }) => (
+                              <ol className="mb-3 ml-6 list-decimal text-[#C9D0C6]">
+                                {children}
+                              </ol>
+                            ),
+                            li: ({ children }) => (
+                              <li className="mb-1 text-[#C9D0C6]">{children}</li>
+                            ),
+                            code: ({ children }) => (
+                              <code className="rounded-sm border border-[#B6F36A]/15 bg-[#B6F36A]/[.08] px-1.5 py-0.5 text-[#C6E89A]">
+                                {children}
+                              </code>
+                            ),
+                            strong: ({ children }) => (
+                              <strong className="font-semibold text-[#B6F36A]">
+                                {children}
+                              </strong>
+                            ),
+                          }}
+                          remarkPlugins={[remarkGfm]}
+                        >
+                          {chat.answer}
+                        </ReactMarkDown>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -148,9 +127,7 @@ export const AiConversationPage = () => {
 
         {/* ── Input bar ── */}
         <div
-          className="bg-[#040B0E] border-t border-[#16FF6E]/[.07]
-                      py-4 px-5 md:sticky fixed bottom-0 right-0
-                      w-full 2xl:py-6 md:py-4"
+          className="fixed bottom-0 right-0 z-20 w-full border-t border-white/[.08] bg-[#090C09]/95 px-5 py-4 backdrop-blur md:sticky md:mx-auto md:max-w-[840px] md:border-t-0 md:bg-transparent md:px-0 md:py-4 md:backdrop-blur-none 2xl:py-6"
         >
           {monthly_quota > 0 ? (
             <Input
@@ -160,12 +137,12 @@ export const AiConversationPage = () => {
                     icon="line-md:loading-loop"
                     width="20"
                     height="20"
-                    className="text-[#16FF6E]"
+                    className="text-[#B6F36A]"
                   />
                 ) : (
                   <button className="cursor-pointer" type="submit">
                     <CircleArrowUp
-                      className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+                      className="cursor-pointer rounded-lg bg-[#B6F36A] p-2 text-[#11150D] transition-colors hover:bg-[#C7FF7B]"
                       size={20}
                     />
                   </button>
@@ -184,15 +161,14 @@ export const AiConversationPage = () => {
           ) : (
             /* Quota exhausted */
             <div
-              className="bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                          rounded-[10px] px-5 py-3 text-center"
+              className="rounded-xl border border-white/[.09] bg-[#111711] px-5 py-4 text-center"
             >
-              <p className="font-dm text-sm text-[#6B8C80]">
+              <p className="font-dm text-sm text-[#A1AA9F]">
                 Kuota pertanyaan habis.{" "}
                 <a
                   href="https://api.whatsapp.com/send/?phone=6287790417767&text=Halo+saya+ingin+tambah+kuota&type=phone_number&app_absent=0"
                   target="_blank"
-                  className="text-[#16FF6E] hover:underline underline-offset-2 transition-colors duration-200"
+                  className="text-[#B6F36A] underline-offset-4 transition-colors duration-200 hover:underline"
                 >
                   Hubungi Admin Perusahaan.
                 </a>

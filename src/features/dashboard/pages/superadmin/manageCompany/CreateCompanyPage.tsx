@@ -23,14 +23,14 @@ export const CreateCompanyPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="panel-form px-4 py-6 sm:px-6 lg:px-8">
 
         {/* ── Page header ── */}
         <div className="flex flex-col gap-2 mb-10">
-          <h1 className="font-syne font-extrabold text-white 2xl:text-3xl md:text-2xl">
+          <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl md:text-2xl">
             Kelola Perusahaan
           </h1>
-          <h2 className="font-syne font-bold text-[#16FF6E] 2xl:text-xl md:text-base">
+          <h2 className="font-syne font-bold text-[#B6F36A] 2xl:text-xl md:text-base">
             {isEditPage ? "Edit Perusahaan" : "Tambah Perusahaan"}
           </h2>
 
@@ -39,7 +39,7 @@ export const CreateCompanyPage = () => {
             <h3 className="font-syne font-bold text-white 2xl:text-lg md:text-base">
               Informasi Dasar & Lisensi
             </h3>
-            <p className="font-dm text-[#6B8C80] 2xl:text-sm md:text-xs">
+            <p className="font-dm text-[#A1AA9F] 2xl:text-sm md:text-xs">
               *Pembuatan akun Admin Perusahaan dilakukan di menu Kelola Admin
               Perusahaan.
             </p>
@@ -48,24 +48,24 @@ export const CreateCompanyPage = () => {
 
         {/* ── Upload photo ── */}
         <div className="flex flex-col gap-3 mb-10">
-          <span className="font-dm font-medium text-[#6B8C80] text-sm">
+          <span className="font-dm font-medium text-[#A1AA9F] text-sm">
             Unggah photo profile
           </span>
           <label
             htmlFor="profile_picture_file"
             className="flex flex-col items-center justify-center gap-3
-                       w-full h-40 rounded-[16px] cursor-pointer
-                       border border-dashed border-[#16FF6E]/20
-                       bg-[#0D1F27]
-                       hover:border-[#16FF6E]/40 hover:bg-[#0D1F27]/80
+                       h-32 w-full rounded-[16px] cursor-pointer sm:h-40
+                       border border-dashed border-[#B6F36A]/20
+                       bg-[#111711]
+                       hover:border-[#B6F36A]/40 hover:bg-[#111711]/80
                        transition-all duration-200 overflow-hidden"
           >
             {previewImage ? (
               <img src={previewImage} className="h-full object-contain py-2" alt="preview" />
             ) : (
               <>
-                <UploadCloud size={24} className="text-[#16FF6E]" />
-                <span className="font-dm text-sm text-[#6B8C80]">
+                <UploadCloud size={24} className="text-[#B6F36A]" />
+                <span className="font-dm text-sm text-[#A1AA9F]">
                   Klik untuk mengunggah
                 </span>
               </>
@@ -85,8 +85,8 @@ export const CreateCompanyPage = () => {
 
           {/* read-only fields — edit mode only */}
           {isEditPage && (
-            <div className="flex gap-5">
-              <div className="w-1/2">
+            <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-3">
+              <div className="min-w-0">
                 <Input
                   name="idCompany"
                   htmlFor="idCompany"
@@ -97,7 +97,7 @@ export const CreateCompanyPage = () => {
                   type="text"
                 />
               </div>
-              <div className="w-1/2">
+              <div className="min-w-0">
                 <Input
                   name="subscription_plan"
                   htmlFor="subscription_plan"
@@ -108,7 +108,7 @@ export const CreateCompanyPage = () => {
                   type="text"
                 />
               </div>
-              <div className="w-1/2">
+              <div className="min-w-0">
                 <Input
                   name="created_at"
                   htmlFor="created_at"
@@ -123,7 +123,7 @@ export const CreateCompanyPage = () => {
           )}
 
           {/* row 1 */}
-          <div className="flex gap-5">
+          <div className="grid grid-cols-1 gap-5 @lg:grid-cols-2">
             <Input
               onchange={handleOnChange}
               name="companyName"
@@ -149,7 +149,7 @@ export const CreateCompanyPage = () => {
           </div>
 
           {/* row 2 */}
-          <div className="flex gap-5">
+          <div className="grid grid-cols-1 gap-5 @lg:grid-cols-2">
             <Input
               onchange={handleOnChange}
               name="emailCompany"
@@ -175,7 +175,7 @@ export const CreateCompanyPage = () => {
           </div>
 
           {/* row 3 — password */}
-          <div className="flex gap-5 w-1/2">
+          <div className="w-full @lg:w-1/2">
             <Input
               onchange={handleOnChange}
               name="password"
@@ -201,7 +201,7 @@ export const CreateCompanyPage = () => {
           </div>
 
           {/* ── Action buttons ── */}
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             {form.companyName !== "" ||
             form.emailCompany !== "" ||
             form.address !== "" ||

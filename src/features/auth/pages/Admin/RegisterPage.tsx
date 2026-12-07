@@ -29,7 +29,7 @@ export const CompanyRegisterPage = () => {
           subHeadingAuth="Kami perlu verifikasi manual akun admin perusahaan."
           formContent={
             <>
-              <div className="flex flex-col items-start md:w-100 w-90">
+              <div className="flex w-full max-w-[400px] flex-col items-start">
                 <Input
                   variant="primary"
                   onchange={handleOnChange}
@@ -44,7 +44,7 @@ export const CompanyRegisterPage = () => {
                   Nama resmi yang lengkap.
                 </p>
               </div>
-              <div className="flex flex-col items-start md:w-100 w-90">
+              <div className="flex w-full max-w-[400px] flex-col items-start">
                 <Input
                   variant="primary"
                   onchange={handleOnChange}
@@ -62,7 +62,7 @@ export const CompanyRegisterPage = () => {
             </>
           }
           footerContent={
-            <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+            <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
               <Button
                 onclick={() => setStep(2)}
                 variant="primary"
@@ -98,7 +98,7 @@ export const CompanyRegisterPage = () => {
           subHeadingAuth="Kami perlu verifikasi manual akun perusahaan"
           formContent={
             <>
-              <div className="md:w-100 w-90">
+              <div className="w-full max-w-[400px]">
                 <Input
                   variant="primary"
                   onchange={handleOnChange}
@@ -110,7 +110,7 @@ export const CompanyRegisterPage = () => {
                   label="Nama PIC"
                 />
               </div>
-              <div className="md:w-100 w-90">
+              <div className="w-full max-w-[400px]">
                 <Input
                   variant="primary"
                   onchange={handleOnChange}
@@ -124,7 +124,7 @@ export const CompanyRegisterPage = () => {
                   label="Kata sandi"
                 />
               </div>
-              <div className="md:w-100 w-90">
+              <div className="w-full max-w-[400px]">
                 <Input
                   variant="primary"
                   onchange={handleOnChange}
@@ -140,7 +140,7 @@ export const CompanyRegisterPage = () => {
             </>
           }
           footerContent={
-            <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+            <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
               {isLoading ? (
                 /* loading — same shape as primary button, disabled */
                 <Button

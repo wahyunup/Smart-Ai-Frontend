@@ -51,11 +51,12 @@ src/
 │   ├── hooks/        # Hooks lintas fitur
 │   ├── layouts/      # Layout autentikasi dan layout aplikasi
 │   ├── lib/          # Integrasi library, termasuk konfigurasi Axios
+│   ├── routes/       # Definisi route aplikasi
 │   ├── store/        # State bersama dengan Zustand
 │   ├── types/        # Tipe TypeScript bersama
 │   └── utils/        # Helper dan fungsi utilitas
 ├── assets/           # Aset visual dan ikon
-├── App.tsx           # Definisi halaman dan route aplikasi
+├── App.tsx           # Root aplikasi yang merender route
 ├── App.css
 ├── index.css
 └── main.tsx          # Entry point React

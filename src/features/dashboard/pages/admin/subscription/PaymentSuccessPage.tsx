@@ -6,62 +6,47 @@ export const PaymentSuccessPage = () => {
   const { navigate, status, trx_id } = usePaymentSuccess();
 
   return (
-    <div className="flex justify-center items-center min-h-screen bg-[#040B0E] relative overflow-hidden">
-      {/* ambient glow */}
-      <div className="absolute top-[20%] left-[25%] w-[400px] h-[400px] rounded-full bg-[#16FF6E]/[.04] blur-[80px] pointer-events-none" />
-      <div className="absolute bottom-[10%] right-[20%] w-[300px] h-[300px] rounded-full bg-[#09E86E]/[.03] blur-[80px] pointer-events-none" />
-
+    <div className="flex min-h-screen items-center justify-center overflow-hidden bg-[#090C09] px-4 py-8">
       <div
-        className="relative z-10 py-8 px-10
-                    bg-[#0A1A20] border border-[#16FF6E]/[.12]
-                    rounded-[24px] flex flex-col items-center gap-6
-                    shadow-[0_0_0_1px_rgba(22,255,110,0.08),0_20px_60px_rgba(0,0,0,0.5)]
-                    overflow-hidden"
+        className="flex w-full max-w-[560px] flex-col items-center gap-6 overflow-hidden rounded-xl border border-white/[.08] bg-[#0D120E] px-6 py-8 sm:px-10"
       >
-        {/* shimmer top */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/40 to-transparent" />
-
         {/* Success image */}
         <img
           src={successImage}
           alt="success"
-          className="w-32 h-32 object-contain"
+          className="h-28 w-28 object-contain"
         />
 
         {/* Title */}
-        <h1 className="font-syne font-extrabold text-white text-3xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] text-3xl">
           Pembayaran Sukses!
         </h1>
 
         {/* Status card */}
         <div
-          className="bg-[#16FF6E]/[.05] border border-[#16FF6E]/20
-                      rounded-[14px] p-5 flex flex-col gap-4 w-96"
+          className="flex w-full flex-col gap-4 rounded-lg border border-white/[.08] bg-[#111711] p-5"
         >
-          <div className="h-px bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent" />
-
           {[
             { label: "Paket Aktif", value: status.plan_name },
             { label: "Masa Aktif", value: status.active_end },
             { label: "Status", value: status.subscription_status },
           ].map(({ label, value }) => (
             <div key={label} className="flex flex-col gap-1">
-              <h2 className="font-syne font-bold text-[#16FF6E] text-xs uppercase tracking-wider">
+              <h2 className="font-syne text-xs font-semibold uppercase tracking-wider text-[#A1AA9F]">
                 {label}
               </h2>
-              <p className="font-dm text-[#E8F4F0] text-sm">{value}</p>
+              <p className="font-dm text-[#E1E6DE] text-sm">{value}</p>
             </div>
           ))}
 
-          <div className="h-px bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent" />
         </div>
 
         {/* Buttons */}
-        <div className="flex gap-4">
+        <div className="flex w-full flex-col gap-3 sm:flex-row">
           <Button
             onclick={() => navigate("/admin/subcription")}
             variant="secondary"
-            classname="px-5 py-3 rounded-[10px] font-dm text-sm"
+            classname="w-full px-4 py-3 font-dm text-sm sm:w-auto"
           >
             Kembali ke Dashboard Langganan
           </Button>
@@ -70,7 +55,7 @@ export const PaymentSuccessPage = () => {
               navigate(`/admin/subcription/invoice?trx-id=${trx_id}`)
             }
             variant="primary"
-            classname="group px-6 py-3 rounded-[10px] font-dm text-sm flex items-center gap-2"
+            classname="group flex w-full items-center justify-center gap-2 px-4 py-3 font-dm text-sm sm:w-auto"
           >
             Unduh Bukti Pembayaran
             <svg
@@ -86,9 +71,9 @@ export const PaymentSuccessPage = () => {
         </div>
 
         {/* Help text */}
-        <p className="font-dm text-xs text-[#6B8C80]">
+        <p className="font-dm text-xs text-[#A1AA9F]">
           Ada kendala? Hubungi Super Admin{" "}
-          <span className="text-[#16FF6E] cursor-pointer hover:underline underline-offset-2 transition-colors duration-200">
+          <span className="text-[#B6F36A] cursor-pointer hover:underline underline-offset-2 transition-colors duration-200">
             di Sini
           </span>
         </p>

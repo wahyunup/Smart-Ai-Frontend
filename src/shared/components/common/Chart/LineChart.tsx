@@ -11,13 +11,9 @@ export default function BasicArea({
 
   return (
     <div
-      className="relative p-6 bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                 rounded-[20px] w-full overflow-hidden"
+      className="relative w-full overflow-hidden rounded-xl border border-white/[.09] bg-[#0D120E] p-5 md:p-6"
     >
-      {/* shimmer top line */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
-      <h2 className="font-syne font-bold text-white 2xl:text-lg md:text-base mb-4">
+      <h2 className="mb-4 font-syne text-base font-semibold text-[#F1F4EF] 2xl:text-lg">
         {heading}
       </h2>
 
@@ -29,7 +25,7 @@ export default function BasicArea({
             scaleType: "band",
             tickLabelStyle: {
               fontSize: 11,
-              fill: "#6B8C80",
+              fill: "#879184",
               fontFamily: "DM Sans, sans-serif",
             },
           },
@@ -38,7 +34,7 @@ export default function BasicArea({
           {
             tickLabelStyle: {
               fontSize: 11,
-              fill: "#6B8C80",
+              fill: "#879184",
               fontFamily: "DM Sans, sans-serif",
             },
           },
@@ -57,25 +53,25 @@ export default function BasicArea({
         sx={{
           // transparent chart background
           "& .MuiChartsAxis-root .MuiChartsAxis-line": {
-            stroke: "rgba(22,255,110,0.08)",
+            stroke: "rgba(255,255,255,0.10)",
           },
           "& .MuiChartsAxis-root .MuiChartsAxis-tick": {
-            stroke: "rgba(22,255,110,0.08)",
+            stroke: "rgba(255,255,255,0.08)",
           },
-          "& .MuiChartsGrid-line": { stroke: "rgba(22,255,110,0.05)" },
-          "& .MuiLineElement-root": { strokeWidth: 2.5 },
+          "& .MuiChartsGrid-line": { stroke: "rgba(255,255,255,0.06)" },
+          "& .MuiLineElement-root": { strokeWidth: 2 },
           "& .MuiAreaElement-root": {
             fill: `url(#${gradientId})`,
-            fillOpacity: 0.3,
+            fillOpacity: 0.2,
           },
           "& .MuiMarkElement-root": {
             stroke: color,
-            fill: "#0A1A20",
+            fill: "#0D120E",
             strokeWidth: 2,
             r: 4,
           },
           "& .MuiChartsLegend-root text": {
-            fill: "#6B8C80 !important",
+            fill: "#879184 !important",
             fontFamily: "DM Sans, sans-serif !important",
             fontSize: "12px !important",
           },

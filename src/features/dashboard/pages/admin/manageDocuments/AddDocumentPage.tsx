@@ -21,19 +21,17 @@ export const AddDocumentPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="panel-form flex flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white text-3xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] text-3xl">
           Kelola Dokumen
         </h1>
 
         {/* ── Form card ── */}
         <div
-          className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      rounded-[20px] p-8 flex flex-col gap-6 overflow-hidden"
+          className="relative bg-[#0D120E] border border-white/[.08]
+                      rounded-xl p-5 flex flex-col gap-6 overflow-hidden sm:p-8"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
           <h2 className="font-syne font-bold text-white text-lg">
             {isEditPage ? "Edit Dokumen" : "Upload Dokumen"}
           </h2>
@@ -64,10 +62,10 @@ export const AddDocumentPage = () => {
                 type="text"
                 labelLayout="inline"
               />
-              <div className="flex gap-8">
+              <div className="flex flex-col gap-3 sm:flex-row sm:gap-8">
                 <label
                   htmlFor="extracted_text"
-                  className="font-dm font-medium text-[#6B8C80] text-sm shrink-0 w-32"
+                  className="w-full font-dm text-sm font-medium text-[#A1AA9F] sm:w-32 sm:shrink-0"
                 >
                   Isi Dokumen
                 </label>
@@ -83,12 +81,11 @@ export const AddDocumentPage = () => {
                   placeholder="Input isi dokumen"
                   value={dataEdit.extracted_text}
                   className="w-full px-4 py-3 rounded-[10px] h-48
-                             bg-[#0D1F27] border border-[#16FF6E]/[.10]
-                             font-dm text-[#E8F4F0] text-sm
-                             placeholder:text-[#6B8C80]/60
+                             bg-[#111711] border border-[#B6F36A]/[.10]
+                             font-dm text-[#E1E6DE] text-sm
+                             placeholder:text-[#A1AA9F]/60
                              outline-none resize-none
-                             focus:border-[#16FF6E]/40
-                             focus:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]
+                             focus:border-[#B6F36A]/40
                              transition-all duration-200"
                 />
               </div>
@@ -96,8 +93,8 @@ export const AddDocumentPage = () => {
           ) : (
             <>
               {/* File upload area */}
-              <div className="flex items-center gap-8">
-                <span className="font-dm font-medium text-[#6B8C80] text-sm shrink-0">
+              <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-8">
+                <span className="font-dm font-medium text-[#A1AA9F] text-sm shrink-0">
                   File Dokumen
                 </span>
                 <div className="relative w-full">
@@ -111,14 +108,14 @@ export const AddDocumentPage = () => {
                   <label
                     htmlFor="file"
                     className="flex flex-col items-center justify-center gap-3
-                               w-full h-36 rounded-[14px] cursor-pointer
-                               border border-dashed border-[#16FF6E]/20
-                               bg-[#0D1F27]
-                               hover:border-[#16FF6E]/40 hover:bg-[#0D1F27]/80
+                               h-32 w-full rounded-[14px] cursor-pointer sm:h-36
+                               border border-dashed border-[#B6F36A]/20
+                               bg-[#111711]
+                               hover:border-[#B6F36A]/40 hover:bg-[#111711]/80
                                transition-all duration-200"
                   >
-                    <CloudUpload className="text-[#16FF6E]" size={32} />
-                    <span className="font-dm text-sm text-[#6B8C80]">
+                    <CloudUpload className="text-[#B6F36A]" size={32} />
+                    <span className="font-dm text-sm text-[#A1AA9F]">
                       {form.file ? form.file.name : "Klik untuk mengunggah"}
                     </span>
                   </label>
@@ -154,7 +151,7 @@ export const AddDocumentPage = () => {
         </div>
 
         {/* ── Action buttons ── */}
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <Button
             variant="cancel"
             classname="py-3 px-6 rounded-[10px]"

@@ -24,9 +24,9 @@ export const ManageDocumentsPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white 2xl:text-3xl md:text-2xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-3xl md:text-2xl">
           Kelola Dokumen
         </h1>
 
@@ -36,7 +36,7 @@ export const ManageDocumentsPage = () => {
           </h3>
 
           {/* Toolbar */}
-          <div className="flex gap-4 items-center">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <div className="flex-1">
               <Input
                 value={value}
@@ -46,13 +46,13 @@ export const ManageDocumentsPage = () => {
                 name="search"
                 type="text"
                 htmlFor="search"
-                icon={<Search size={16} className="text-[#6B8C80]" />}
+                icon={<Search size={16} className="text-[#A1AA9F]" />}
               />
             </div>
-            <div className="flex gap-3">
+            <div className="flex w-full flex-wrap gap-3 sm:w-auto">
               <Button
                 variant="secondary"
-                classname="px-5 py-2.5 flex items-center gap-2 rounded-[10px]"
+                classname="flex flex-1 items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 sm:flex-none"
               >
                 <RotateCcw size={15} />
                 Reset Index
@@ -60,7 +60,7 @@ export const ManageDocumentsPage = () => {
               <Button
                 onclick={() => navigate("/admin/manage-documents/create")}
                 variant="primary"
-                classname="group px-5 py-2.5 flex items-center gap-2 rounded-[10px]"
+                classname="group flex flex-1 items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 sm:flex-none"
               >
                 <FilePlus size={15} />
                 Tambah
@@ -69,8 +69,7 @@ export const ManageDocumentsPage = () => {
           </div>
 
           {/* Table */}
-          <div className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px] overflow-hidden relative">
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
+          <div className="bg-[#0D120E] border border-white/[.08] rounded-xl overflow-hidden relative">
             <TableHeaderList classname="grid grid-cols-5">
               <span>Judul</span>
               <span>Status</span>
@@ -91,7 +90,7 @@ export const ManageDocumentsPage = () => {
                 const convertDate = formatDate(item.uploaded_at, true);
                 return (
                   <>
-                    <span className="font-dm text-[#E8F4F0] text-sm text-center">
+                    <span className="font-dm text-[#E1E6DE] text-sm text-center">
                       {item.title}
                     </span>
 
@@ -105,13 +104,13 @@ export const ManageDocumentsPage = () => {
                               ? "bg-red-500/10 text-red-400 border border-red-500/20"
                               : item.status === "UPLOADED" ||
                                   item.status === "COMPLETED"
-                                ? "bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20"
+                                ? "bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20"
                                 : item.status === "UPLOADING" ||
                                     item.status === "OCR_PROCESSING" ||
                                     item.status === "PENDING_VALIDATION" ||
                                     item.status === "EMBEDDING"
                                   ? "bg-yellow-400/10 text-yellow-400 border border-yellow-400/20"
-                                  : "bg-white/5 text-[#6B8C80] border border-white/10"
+                                  : "bg-white/5 text-[#A1AA9F] border border-white/10"
                           }`}
                       >
                         {item.status}
@@ -124,8 +123,8 @@ export const ManageDocumentsPage = () => {
                         <span
                           key={tag}
                           className="font-dm text-xs px-3 py-1
-                                     bg-[#16FF6E]/[.07] text-[#16FF6E]
-                                     border border-[#16FF6E]/15
+                                     bg-[#B6F36A]/[.07] text-[#B6F36A]
+                                     border border-[#B6F36A]/15
                                      rounded-full"
                         >
                           {tag}
@@ -133,7 +132,7 @@ export const ManageDocumentsPage = () => {
                       ))}
                     </div>
 
-                    <span className="font-dm text-[#6B8C80] text-sm text-center">
+                    <span className="font-dm text-[#A1AA9F] text-sm text-center">
                       {convertDate}
                     </span>
                   </>

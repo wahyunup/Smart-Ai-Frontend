@@ -8,25 +8,24 @@ export const SubscriptionRequestPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="panel-form flex flex-col gap-8 px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
         <div className="text-center flex flex-col gap-2">
-          <h1 className="font-syne font-extrabold text-white text-3xl">
+          <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] text-3xl">
             Subscription
           </h1>
-          <p className="font-dm text-[#6B8C80] text-sm">
+          <p className="font-dm text-[#A1AA9F] text-sm">
             Pengajuan Pesanan: Upgrade ke Enterprise Plan
           </p>
         </div>
 
-        <div className="flex gap-5">
+        <div className="grid grid-cols-1 gap-5 @5xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
           {/* ── Row 1: Detail & Kebutuhan ── */}
           <div
-            className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                        rounded-[20px] overflow-hidden flex-1"
+            className="relative bg-[#0D120E] border border-white/[.08]
+                        flex min-w-0 flex-col overflow-hidden rounded-xl"
           >
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-            <div className="border-b border-[#16FF6E]/[.07] px-6 py-4">
+            <div className="border-b border-white/[.08] px-6 py-4">
               <h2 className="font-syne font-bold text-white text-xl">
                 1. Detail Penggunaan & Kebutuhan
               </h2>
@@ -41,7 +40,7 @@ export const SubscriptionRequestPage = () => {
                   type="number"
                   variant="primary"
                 />
-                <p className="font-dm text-[#6B8C80] text-xs">
+                <p className="font-dm text-[#A1AA9F] text-xs">
                   *(Paket Enterprise mendukung pengguna tak terbatas, namun
                   jumlah awal memengaruhi setup kami)
                 </p>
@@ -49,18 +48,17 @@ export const SubscriptionRequestPage = () => {
 
               {/* Sistem internal */}
               <div className="flex flex-col gap-2">
-                <p className="font-dm font-medium text-[#6B8C80] text-sm">
+                <p className="font-dm font-medium text-[#A1AA9F] text-sm">
                   Perlu Dihubungkan ke Sistem Internal Perusahaan? (Contoh: CRM,
                   Database)
                 </p>
                 <textarea
                   className="w-full h-28 px-4 py-3 rounded-[10px]
-                             bg-[#0D1F27] border border-[#16FF6E]/[.10]
-                             font-dm text-[#E8F4F0] text-sm
-                             placeholder:text-[#6B8C80]/60 placeholder:text-xs
+                             bg-[#111711] border border-[#B6F36A]/[.10]
+                             font-dm text-[#E1E6DE] text-sm
+                             placeholder:text-[#A1AA9F]/60 placeholder:text-xs
                              outline-none resize-none
-                             focus:border-[#16FF6E]/40
-                             focus:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]
+                             focus:border-[#B6F36A]/40
                              transition-all duration-200"
                   placeholder="Jelaskan kebutuhan Anda. Contoh: Kami ingin data dari Chatbot masuk ke sistem CRM Sales kami / Kami ingin menghubungkannya ke Database internal."
                 />
@@ -68,18 +66,17 @@ export const SubscriptionRequestPage = () => {
 
               {/* Fitur khusus */}
               <div className="flex flex-col gap-2">
-                <p className="font-dm font-medium text-[#6B8C80] text-sm">
+                <p className="font-dm font-medium text-[#A1AA9F] text-sm">
                   Permintaan Fitur Khusus Lainnya (Contoh: Pelaporan custom,
                   bahasa asing, dll.)
                 </p>
                 <textarea
                   className="w-full h-28 px-4 py-3 rounded-[10px]
-                             bg-[#0D1F27] border border-[#16FF6E]/[.10]
-                             font-dm text-[#E8F4F0] text-sm
-                             placeholder:text-[#6B8C80]/60 placeholder:text-xs
+                             bg-[#111711] border border-[#B6F36A]/[.10]
+                             font-dm text-[#E1E6DE] text-sm
+                             placeholder:text-[#A1AA9F]/60 placeholder:text-xs
                              outline-none resize-none
-                             focus:border-[#16FF6E]/40
-                             focus:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]
+                             focus:border-[#B6F36A]/40
                              transition-all duration-200"
                   placeholder="Tuliskan permintaan khusus Anda di luar fitur standar. (Opsional)"
                 />
@@ -87,7 +84,7 @@ export const SubscriptionRequestPage = () => {
 
               {/* Company info */}
               <div className="flex flex-col gap-3">
-                <div className="flex gap-4">
+                <div className="grid grid-cols-1 gap-4 @lg:grid-cols-2">
                   <Input
                     variant="disable"
                     value={dataCompany.companyName}
@@ -101,7 +98,7 @@ export const SubscriptionRequestPage = () => {
                     labelLayout="block"
                   />
                 </div>
-                <p className="font-dm text-xs text-[#6B8C80]/70 text-center">
+                <p className="font-dm text-xs text-[#A1AA9F]/70 text-center">
                   *Jika data ini salah, silakan ubah di halaman Profile
                   Perusahaan sebelum mengajukan pesanan.
                 </p>
@@ -111,12 +108,11 @@ export const SubscriptionRequestPage = () => {
 
           {/* ── Row 2: Ringkasan ── */}
           <div
-            className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                        rounded-[20px] h-fit max-w-[420px] overflow-hidden"
+            className="relative bg-[#0D120E] border border-white/[.08]
+                        h-fit w-full max-w-[420px] overflow-hidden rounded-xl 2xl:justify-self-end"
           >
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-            <div className="border-b border-[#16FF6E]/[.07] px-6 py-4">
-              <h2 className="font-syne font-extrabold text-[#16FF6E] text-2xl">
+            <div className="border-b border-white/[.08] px-6 py-4">
+              <h2 className="font-syne font-extrabold text-[#B6F36A] text-2xl">
                 Ringkasan Kostum
               </h2>
             </div>
@@ -130,15 +126,15 @@ export const SubscriptionRequestPage = () => {
                 <h3 className="font-syne font-bold text-white text-lg">
                   Enterprise Plan: Harga Kustom
                 </h3>
-                <p className="font-dm text-xs text-[#6B8C80]">
+                <p className="font-dm text-xs text-[#A1AA9F]">
                   Harga akan dibuat khusus setelah Tim Kami meninjau kebutuhan
                   integrasi dan skala pengguna Anda.
                 </p>
               </div>
 
-              <p className="font-dm text-sm text-[#6B8C80]">
+              <p className="font-dm text-sm text-[#A1AA9F]">
                 Paket yang Diminta:{" "}
-                <span className="text-[#E8F4F0] font-medium">
+                <span className="text-[#E1E6DE] font-medium">
                   Enterprise Plan
                 </span>{" "}
                 — Akan Dikonfirmasi
@@ -146,7 +142,7 @@ export const SubscriptionRequestPage = () => {
 
               {/* Flow notice */}
               <div className="flex flex-col gap-2 mt-2">
-                <p className="font-dm text-sm text-[#6B8C80]">
+                <p className="font-dm text-sm text-[#A1AA9F]">
                   Estimasi Biaya & Kostum
                 </p>
                 <div
@@ -156,7 +152,7 @@ export const SubscriptionRequestPage = () => {
                   <h3 className="font-syne font-bold text-white text-base">
                     Penting! Alur Selanjutnya
                   </h3>
-                  <p className="font-dm text-xs text-[#6B8C80] leading-relaxed">
+                  <p className="font-dm text-xs text-[#A1AA9F] leading-relaxed">
                     1. Permintaan Anda diteruskan ke Tim Kami.
                     <br />
                     2. Tim akan menganalisis kebutuhan API.

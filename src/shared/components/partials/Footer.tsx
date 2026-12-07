@@ -29,31 +29,25 @@ const Footer = () => {
       {/* ── Desktop Footer ── */}
       <footer className="hidden md:block relative overflow-hidden py-20 px-10">
         {/* top gradient divider */}
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#B6F36A]/20 to-transparent" />
 
         {/* ambient glow orb */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#16FF6E]/[.03] blur-[80px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[200px] bg-[#B6F36A]/[.03] blur-[80px] rounded-full pointer-events-none" />
 
         <div className="max-w-[1100px] mx-auto flex flex-col gap-16 relative z-10">
-          {/* tagline — same badge style as sections */}
+          {/* tagline */}
           <div className="flex items-center justify-between">
-            <p
-              className="inline-flex items-center gap-2 font-dm
-                         bg-[#16FF6E]/[.07] border border-[#16FF6E]/20
-                         rounded-full px-[18px] py-2
-                         text-[#16FF6E] text-[13px] leading-none"
+            <div
+              className="border-l border-[#B6F36A]/60 pl-4 font-dm text-sm leading-6"
             >
-              <div className="flex justify-center items-center relative">
-                <span className="w-[7px] h-[7px] rounded-full bg-[#16FF6E] animate-ping absolute" />
-                <span className="w-[7px] h-[7px] rounded-full bg-[#16FF6E]" />
-              </div>
-              Your Intelligent Assistant for Company Knowledge
-            </p>
+              <span className="text-[#E1E6DE]">Your Intelligent Assistant</span>
+              <span className="text-[#737D71]"> for Company Knowledge</span>
+            </div>
 
             {/* logo */}
             <img
               src={LogoFooter}
-              className="h-9 w-auto object-contain opacity-60 drop-shadow-[0_0_8px_rgba(22,255,110,0.15)]"
+              className="h-9 w-auto object-contain opacity-60 drop-shadow-[0_0_8px_rgba(182,243,106,0.15)]"
               alt="SmartAI"
             />
           </div>
@@ -62,7 +56,7 @@ const Footer = () => {
           <div className="grid grid-cols-4 gap-10">
             {footerLinks.map((col) => (
               <div key={col.heading} className="flex flex-col gap-5">
-                <h3 className="font-syne font-bold text-[15px] text-[#16FF6E]">
+                <h3 className="font-syne font-bold text-[15px] text-[#B6F36A]">
                   {col.heading}
                 </h3>
                 <div className="flex flex-col gap-3">
@@ -70,11 +64,11 @@ const Footer = () => {
                     <a
                       key={item}
                       href=""
-                      className="font-dm text-[14px] text-[#6B8C80]
-                                 hover:text-[#16FF6E] transition-colors duration-200
+                      className="font-dm text-[14px] text-[#A1AA9F]
+                                 hover:text-[#B6F36A] transition-colors duration-200
                                  relative w-fit
                                  after:absolute after:left-0 after:-bottom-px
-                                 after:h-px after:w-0 after:bg-[#16FF6E]
+                                 after:h-px after:w-0 after:bg-[#B6F36A]
                                  after:transition-[width] after:duration-300
                                  hover:after:w-full"
                     >
@@ -88,15 +82,15 @@ const Footer = () => {
 
           {/* bottom bar */}
           <div>
-            <div className="h-px bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent mb-6" />
-            <p className="font-dm text-[13px] text-[#2D4D40] text-center flex items-center justify-center gap-3">
+            <div className="h-px bg-gradient-to-r from-transparent via-[#B6F36A]/15 to-transparent mb-6" />
+            <p className="font-dm text-[13px] text-[#737D71] text-center flex items-center justify-center gap-3">
               <span>© 2025 SmartAI. All rights reserved.</span>
-              <span className="text-[#16FF6E]/20">|</span>
-              <span className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200 cursor-pointer">
+              <span className="text-[#B6F36A]/20">|</span>
+              <span className="text-[#A1AA9F] hover:text-[#B6F36A] transition-colors duration-200 cursor-pointer">
                 Privacy Policy
               </span>
-              <span className="text-[#16FF6E]/20">·</span>
-              <span className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200 cursor-pointer">
+              <span className="text-[#B6F36A]/20">·</span>
+              <span className="text-[#A1AA9F] hover:text-[#B6F36A] transition-colors duration-200 cursor-pointer">
                 Terms
               </span>
             </p>
@@ -106,103 +100,97 @@ const Footer = () => {
 
       {/* ── Mobile Footer ── */}
       <footer className="md:hidden flex flex-col items-center gap-4 px-6 py-10 relative overflow-hidden">
-        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#B6F36A]/20 to-transparent" />
 
         <img
           src={LogoFooter}
-          className="h-8 w-auto object-contain opacity-60 drop-shadow-[0_0_8px_rgba(22,255,110,0.15)]"
+          className="h-8 w-auto object-contain opacity-60 drop-shadow-[0_0_8px_rgba(182,243,106,0.15)]"
           alt="logo-footer"
         />
 
-        <p
-          className="inline-flex items-center gap-2 font-dm
-                     bg-[#16FF6E]/[.07] border border-[#16FF6E]/20
-                     rounded-full px-4 py-1.5
-                     text-[#16FF6E] text-[11px] leading-none"
-        >
-          <div className="flex justify-between items-center relative">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16FF6E] animate-ping shrink-0 absolute" />
-            <span className="w-1.5 h-1.5 rounded-full bg-[#16FF6E] shrink-0" />
+        <div className="border-l border-[#B6F36A]/60 pl-3 font-dm text-xs leading-5">
+          <div className="text-[#E1E6DE]">
+            Your Intelligent Assistant
           </div>
-          Your Intelligent Assistant for Company Knowledge
-        </p>
+          <div className="text-[#737D71]">for Company Knowledge</div>
+        </div>
 
-        <div className="flex items-center justify-center font-dm text-[12px] gap-2 flex-wrap text-[#6B8C80]">
+        <div className="flex items-center justify-center font-dm text-[12px] gap-2 flex-wrap text-[#A1AA9F]">
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200"
+            className="hover:text-[#B6F36A] transition-colors duration-200"
           >
             Term & Condition
           </a>
-          <span className="text-[#16FF6E]/20">·</span>
+          <span className="text-[#B6F36A]/20">·</span>
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200"
+            className="hover:text-[#B6F36A] transition-colors duration-200"
           >
             Privacy Polici
           </a>
-          <span className="text-[#16FF6E]/20">·</span>
+          <span className="text-[#B6F36A]/20">·</span>
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200"
+            className="hover:text-[#B6F36A] transition-colors duration-200"
           >
             Hak Cipta
           </a>
-          <span className="text-[#16FF6E]/20">·</span>
+          <span className="text-[#B6F36A]/20">·</span>
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200"
+            className="hover:text-[#B6F36A] transition-colors duration-200"
           >
             FAQ/Pusat Bantuan
           </a>
         </div>
 
-        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent" />
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-[#B6F36A]/15 to-transparent" />
 
-        <p className="font-dm text-[11px] text-[#2D4D40]">
+        <p className="font-dm text-[11px] text-[#737D71]">
           © 2025 SmartAI. All rights reserved.
         </p>
       </footer>
     </>
   ) : (
     /* ── Non-landing footer — revamped to match "/" schema ── */
-    <div className="relative pt-6 pb-4 flex flex-col items-center gap-3 bg-[#040B0E] border-t border-[#16FF6E]/[.07] overflow-hidden">
+    <div className="relative pt-6 pb-4 flex flex-col items-center gap-3 bg-[#090C09] border-t border-[#B6F36A]/[.07] overflow-hidden">
       {/* top gradient line */}
-      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent" />
+      <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#B6F36A]/15 to-transparent" />
 
       {/* Logo */}
       <img
         src={LogoFooter}
-        className="2xl:h-12 md:h-9 w-auto object-contain opacity-50 drop-shadow-[0_0_8px_rgba(22,255,110,0.12)]"
+        className="2xl:h-12 md:h-9 w-auto object-contain opacity-50 drop-shadow-[0_0_8px_rgba(182,243,106,0.12)]"
         alt="SmartAI"
       />
 
       {/* Bottom bar */}
       <div className="flex justify-between items-center px-8 w-full">
         {/* copyright */}
-        <p className="font-dm text-[#2D4D40] 2xl:text-xs text-[11px]">
+        <p className="font-dm text-[#737D71] 2xl:text-xs text-[11px]">
           © 2025 SmartAI. All rights reserved.
         </p>
 
         {/* legal links */}
-        <p className="font-dm text-[#6B8C80] 2xl:text-xs text-[11px] flex items-center gap-2">
+        <p className="font-dm text-[#A1AA9F] 2xl:text-xs text-[11px] flex items-center gap-2">
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200 hover:underline underline-offset-2"
+            className="hover:text-[#B6F36A] transition-colors duration-200 hover:underline underline-offset-2"
           >
             Term & Condition
           </a>
-          <span className="text-[#16FF6E]/20">·</span>
+          <span className="text-[#B6F36A]/20">·</span>
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200 hover:underline underline-offset-2"
+            className="hover:text-[#B6F36A] transition-colors duration-200 hover:underline underline-offset-2"
           >
             Privacy Polici
           </a>
-          <span className="text-[#16FF6E]/20">·</span>
+          <span className="text-[#B6F36A]/20">·</span>
           <a
             href=""
-            className="hover:text-[#16FF6E] transition-colors duration-200 hover:underline underline-offset-2"
+            className="hover:text-[#B6F36A] transition-colors duration-200 hover:underline underline-offset-2"
           >
             Hak Cipta
           </a>
@@ -212,13 +200,13 @@ const Footer = () => {
         <div className="flex md:gap-4 gap-3 items-center">
           <a
             href="#"
-            className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+            className="text-[#A1AA9F] hover:text-[#B6F36A] transition-colors duration-200"
           >
             <Icon icon="entypo-social:linkedin" width="18" height="18" />
           </a>
           <a
             href="#"
-            className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+            className="text-[#A1AA9F] hover:text-[#B6F36A] transition-colors duration-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -232,7 +220,7 @@ const Footer = () => {
           </a>
           <a
             href="#"
-            className="text-[#6B8C80] hover:text-[#16FF6E] transition-colors duration-200"
+            className="text-[#A1AA9F] hover:text-[#B6F36A] transition-colors duration-200"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"

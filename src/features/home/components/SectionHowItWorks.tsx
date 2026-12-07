@@ -1,3 +1,5 @@
+import Reveal from "./Reveal";
+
 const steps = [
   {
     num: "01",
@@ -6,7 +8,7 @@ const steps = [
       "Unggah file dari format PDF",
     icon: (
       <svg
-        className="w-7 h-7 text-[#16FF6E]"
+        className="h-7 w-7 text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -22,7 +24,7 @@ const steps = [
     subheading: "AI membaca, mengekstrak, dan memahami semua teks di dalamnya.",
     icon: (
       <svg
-        className="w-7 h-7 text-[#16FF6E]"
+        className="h-7 w-7 text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -39,7 +41,7 @@ const steps = [
       "Data diubah menjadi basis pengetahuan terstruktur yang siap menjawab.",
     icon: (
       <svg
-        className="w-7 h-7 text-[#16FF6E]"
+        className="h-7 w-7 text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -56,7 +58,7 @@ const steps = [
       "Tim Anda mendapat jawaban akurat dan cepat dari Chatbot kapan saja.",
     icon: (
       <svg
-        className="w-7 h-7 text-[#16FF6E]"
+        className="h-7 w-7 text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -72,83 +74,68 @@ const SectionHowItWorks = () => {
   return (
     <section
       id="howitworks"
-      className="relative z-10 max-w-[1100px] mx-auto px-10 py-[100px]"
+      className="relative z-10 mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-20 sm:px-10 lg:px-14 lg:py-24"
     >
       {/* ── Header ── */}
-      <div className="text-center mb-16">
-        <div
-          data-aos="fade-up"
-          className="inline-block font-dm font-medium text-[12px] uppercase tracking-[.1em]
-                     bg-[#16FF6E]/[.07] border border-[#16FF6E]/[.18]
-                     text-[#16FF6E] px-4 py-1.5 rounded-full mb-5"
-        >
-          Cara Kerja
-        </div>
+      <div className="mb-12 text-center sm:mb-14">
+        <Reveal className="mb-5 flex items-center justify-center gap-3 font-dm text-[11px] uppercase tracking-[.18em] text-[#B6F36A]">
+          <span className="font-syne text-[10px] tracking-normal text-[#737D71]">
+            03
+          </span>
+          <span className="h-px w-6 bg-[#B6F36A]/60" />
+          <span>Cara Kerja</span>
+        </Reveal>
 
-        <h2
-          data-aos="fade-up"
-          data-aos-duration="1000"
-          className="font-syne font-extrabold text-white
-                     tracking-[-1px] leading-[1.1] mb-4
-                     text-[clamp(28px,4vw,52px)]"
-        >
-          Bagaimana SmartAI Bekerja
-        </h2>
+        <Reveal delay={0.05}>
+          <h2 className="font-syne text-[clamp(28px,4vw,48px)] font-semibold leading-[1.08] tracking-[-.04em] text-[#F1F4EF]">
+            Bagaimana SmartAI Bekerja
+          </h2>
+        </Reveal>
 
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1200"
-          className="font-dm text-[16px] text-[#6B8C80] max-w-[500px] mx-auto leading-[1.7]"
-        >
-          Dari dokumen mentah menjadi chatbot cerdas dalam 4 langkah sederhana.
-        </p>
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-4 max-w-[560px] font-dm text-[15px] leading-7 text-[#A1AA9F] sm:text-base">
+            Dari dokumen mentah menjadi chatbot cerdas dalam 4 langkah
+            sederhana.
+          </p>
+        </Reveal>
       </div>
 
       {/* ── Steps ── */}
-      <div className="flex items-center flex-wrap md:flex-nowrap justify-center">
+      <div className="flex flex-wrap items-center justify-center gap-y-7 md:flex-nowrap">
         {steps.map((step, i) => (
           <div key={step.num} className="flex items-center">
             {/* Card */}
-            <div
-              data-aos="fade-right"
-              data-aos-duration={1400 + i * 400}
-              className="group relative flex-1 min-w-[180px] max-w-[240px]
-                         px-7 py-10 text-center
-                         bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
-                         cursor-default transition-all duration-300
-                         hover:border-[#16FF6E]/25 hover:-translate-y-1
-                         hover:shadow-[0_20px_60px_rgba(22,255,110,0.06)]"
+            <Reveal
+              delay={0.08 * i}
+              className="group relative min-w-[180px] max-w-[240px] flex-1 cursor-default rounded-xl border border-white/[.08] bg-[#0D120E] px-6 py-9 text-center transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F36A]/30 hover:shadow-[0_20px_60px_rgba(182,243,106,0.06)]"
             >
               {/* Number badge */}
               <div
                 className="absolute -top-[14px] left-1/2 -translate-x-1/2
-                            font-syne font-extrabold text-[12px]
-                            bg-[#16FF6E] text-[#040B0E]
-                            px-[14px] py-1 rounded-full whitespace-nowrap"
+                            rounded-md border border-[#B6F36A]/20 bg-[#B6F36A]/[.08]
+                            px-3 py-1 font-syne text-[11px] font-semibold tracking-wide text-[#B6F36A]"
               >
                 {step.num}
               </div>
 
               {/* Icon box */}
               <div
-                className="w-16 h-16 mx-auto mb-5
-                            bg-[#16FF6E]/[.07] border border-[#16FF6E]/[.15]
-                            rounded-2xl flex items-center justify-center"
+                className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl border border-[#B6F36A]/20 bg-[#B6F36A]/[.08]"
               >
                 {step.icon}
               </div>
 
-              <h3 className="font-syne font-bold text-[15px] text-white mb-2.5">
+              <h3 className="mb-2.5 font-syne text-[15px] font-semibold text-[#F1F4EF]">
                 {step.heading}
               </h3>
-              <p className="font-dm text-[13px] text-[#6B8C80] leading-[1.6]">
+              <p className="font-dm text-[13px] leading-6 text-[#A1AA9F]">
                 {step.subheading}
               </p>
-            </div>
+            </Reveal>
 
             {/* Arrow separator */}
             {i < steps.length - 1 && (
-              <div className="hidden md:flex w-10 shrink-0 items-center justify-center text-[#16FF6E]/25 text-xl">
+              <div className="hidden w-10 shrink-0 items-center justify-center text-[#B6F36A]/40 text-xl md:flex">
                 →
               </div>
             )}

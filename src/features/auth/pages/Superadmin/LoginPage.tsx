@@ -22,7 +22,7 @@ export const SuperadminLoginPage = () => {
         headingAuth="Selamat Datang Kembali"
         subHeadingAuth="Masuk ke akun SmartAI sebagai Super Admin."
         formContent={
-          <div className="flex flex-col gap-4 md:w-100 w-90">
+          <div className="flex w-full max-w-[400px] flex-col gap-4">
             <Input
               variant="primary"
               onchange={handleOnChange}
@@ -51,7 +51,7 @@ export const SuperadminLoginPage = () => {
           </div>
         }
         footerContent={
-          <div className="md:w-100 w-90 flex flex-col items-center gap-3">
+          <div className="flex w-full max-w-[400px] flex-col items-center gap-3">
             {isLoading ? (
               <Button
                 variant="primary"

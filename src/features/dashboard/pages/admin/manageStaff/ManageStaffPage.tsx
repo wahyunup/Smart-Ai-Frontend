@@ -30,19 +30,17 @@ export const ManageStaffPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10 flex flex-col gap-8">
+      <div className="px-4 py-6 sm:px-6 lg:px-8 flex flex-col gap-8">
         {/* ── Page header ── */}
-        <h1 className="font-syne font-extrabold text-white text-3xl">
+        <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] text-3xl">
           Kelola Staff
         </h1>
 
         {/* ── Card container ── */}
         <div
-          className="relative bg-[#0A1A20] border border-[#16FF6E]/[.07]
-                      rounded-[20px] p-6 flex flex-col gap-5 overflow-hidden"
+          className="relative bg-[#0D120E] border border-white/[.08]
+                      rounded-xl p-6 flex flex-col gap-5 overflow-hidden"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-
           {/* Toolbar */}
           <div className="flex justify-between items-center">
             <h3 className="font-syne font-bold text-white text-lg">
@@ -67,12 +65,12 @@ export const ManageStaffPage = () => {
               name="search"
               type="text"
               htmlFor="search"
-              icon={<Search size={16} className="text-[#6B8C80]" />}
+              icon={<Search size={16} className="text-[#A1AA9F]" />}
             />
           </div>
 
           {/* Table */}
-          <div className="rounded-[14px] overflow-hidden border border-[#16FF6E]/[.07]">
+          <div className="rounded-[14px] overflow-hidden border border-white/[.08]">
             <TableHeaderList classname="grid-cols-7">
               <span>Nama</span>
               <span>Username</span>
@@ -116,7 +114,7 @@ export const ManageStaffPage = () => {
                         )}
                       </div>
                       <Tooltip label={item.name}>
-                        <span className="font-dm text-[#E8F4F0] text-sm inline-block w-20 truncate text-start">
+                        <span className="font-dm text-[#E1E6DE] text-sm inline-block w-20 truncate text-start">
                           {item.name}
                         </span>
                       </Tooltip>
@@ -124,19 +122,19 @@ export const ManageStaffPage = () => {
 
                     {/* Username */}
                     <Tooltip label={item.username}>
-                      <span className="font-dm text-[#6B8C80] text-sm inline-block w-20 truncate text-center">
+                      <span className="font-dm text-[#A1AA9F] text-sm inline-block w-20 truncate text-center">
                         {item.username}
                       </span>
                     </Tooltip>
 
                     {/* Divisi */}
                     {item.division === null ? (
-                      <span className="font-dm text-[#6B8C80]/50 text-sm text-center italic">
+                      <span className="font-dm text-[#A1AA9F]/50 text-sm text-center italic">
                         Tidak ada
                       </span>
                     ) : (
                       <Tooltip label={item.division}>
-                        <span className="font-dm text-[#6B8C80] text-sm inline-block w-20 truncate">
+                        <span className="font-dm text-[#A1AA9F] text-sm inline-block w-20 truncate">
                           {item.division}
                         </span>
                       </Tooltip>
@@ -144,14 +142,14 @@ export const ManageStaffPage = () => {
 
                     {/* Peran */}
                     <Tooltip label={item.role}>
-                      <span className="font-dm text-[#6B8C80] text-sm inline-block w-20 truncate text-start">
+                      <span className="font-dm text-[#A1AA9F] text-sm inline-block w-20 truncate text-start">
                         {item.role}
                       </span>
                     </Tooltip>
 
                     {/* Pengguna qty */}
                     <Tooltip label={item.role}>
-                      <span className="font-dm text-[#6B8C80] text-sm inline-block w-20 truncate text-start">
+                      <span className="font-dm text-[#A1AA9F] text-sm inline-block w-20 truncate text-start">
                         {item.role}
                       </span>
                     </Tooltip>
@@ -163,22 +161,22 @@ export const ManageStaffPage = () => {
                           <button
                             onClick={() => handleToogleStatus(item.id)}
                             className="flex items-center gap-1.5
-                                       bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20
+                                       bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20
                                        font-dm font-medium text-xs
                                        w-fit rounded-full px-4 py-1.5 cursor-pointer
-                                       hover:bg-[#16FF6E]/15 transition-all duration-200"
+                                       hover:bg-[#B6F36A]/15 transition-all duration-200"
                           >
                             Aktif <ChevronDown size={12} />
                           </button>
                           {isOpenStat === item.id && (
                             <div
                               className="absolute z-10 mt-1 w-32
-                                          bg-[#0A1A20] border border-[#16FF6E]/20
+                                          bg-[#0D120E] border border-[#B6F36A]/20
                                           rounded-[10px] overflow-hidden
                                           shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                             >
                               <button
-                                className="w-full font-dm text-sm text-[#6B8C80] hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
+                                className="w-full font-dm text-sm text-[#A1AA9F] hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
                                 onClick={() => {
                                   handleStatUser(item.id, item.is_active);
                                   setIsOpenStat(null);
@@ -207,12 +205,12 @@ export const ManageStaffPage = () => {
                                 handleStatUser(item.id, item.is_active)
                               }
                               className="absolute z-10 mt-1 w-32
-                                          bg-[#0A1A20] border border-[#16FF6E]/20
+                                          bg-[#0D120E] border border-[#B6F36A]/20
                                           rounded-[10px] overflow-hidden
                                           shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                             >
                               <button
-                                className="w-full font-dm text-sm text-[#6B8C80] hover:text-[#16FF6E] hover:bg-[#16FF6E]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
+                                className="w-full font-dm text-sm text-[#A1AA9F] hover:text-[#B6F36A] hover:bg-[#B6F36A]/[.05] px-4 py-2.5 text-left transition-colors duration-200 cursor-pointer"
                                 onClick={() => {
                                   handleStatUser(item.id, item.is_active);
                                   setIsOpenStat(null);

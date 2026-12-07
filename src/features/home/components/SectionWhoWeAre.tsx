@@ -1,14 +1,15 @@
+import Reveal from "./Reveal";
+
 const reasons = [
   {
     heading: "Data Perusahaan Dijamin Aman",
     subheading:
       "Dokumen perusahaan Anda tidak akan pernah tercampur atau dilihat oleh perusahaan lain yang menggunakan SmartAI.",
-    iconBg: "bg-[#16FF6E]/[.08]",
-    accentBg: "bg-[#16FF6E]",
-    aosDuration: "1400",
+    iconBg: "bg-[#B6F36A]/[.08]",
+    accentBg: "bg-[#B6F36A]",
     icon: (
       <svg
-        className="w-[26px] h-[26px] text-[#16FF6E]"
+        className="h-[26px] w-[26px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -23,12 +24,11 @@ const reasons = [
     heading: "Jawaban Selalu Tepat & Jelas",
     subheading:
       "Chatbot hanya menjawab dari dokumen yang Anda unggah, tidak mengarang, sehingga informasinya selalu akurat.",
-    iconBg: "bg-[#0EA84A]/[.08]",
-    accentBg: "bg-[#4BFFB8]",
-    aosDuration: "1600",
+    iconBg: "bg-[#B6F36A]/[.08]",
+    accentBg: "bg-[#B6F36A]",
     icon: (
       <svg
-        className="w-[26px] h-[26px] text-[#16FF6E]"
+        className="h-[26px] w-[26px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -44,12 +44,11 @@ const reasons = [
     heading: "Langsung Bisa Dipakai",
     subheading:
       "Proses pemasangan dan pengenalan dokumen cepat. Perusahaan Anda bisa mulai menggunakan Chatbot dalam waktu singkat.",
-    iconBg: "bg-[#4BFFB8]/[.08]",
-    accentBg: "bg-[#09E86E]",
-    aosDuration: "1800",
+    iconBg: "bg-[#B6F36A]/[.08]",
+    accentBg: "bg-[#B6F36A]",
     icon: (
       <svg
-        className="w-[26px] h-[26px] text-[#16FF6E]"
+        className="h-[26px] w-[26px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -65,56 +64,44 @@ const SectionWhoWeAre = () => {
   return (
     <section
       id="whoweare"
-      className="relative z-10 max-w-[1100px] mx-auto px-10 py-[100px]"
+      className="relative z-10 mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-20 sm:px-10 lg:px-14 lg:py-24"
     >
       {/* ── Header ── */}
-      <div className="text-center mb-16">
-        <div
-          data-aos="fade-up"
-          className="inline-block font-dm font-medium text-[12px] uppercase tracking-[.1em]
-                     bg-[#16FF6E]/[.07] border border-[#16FF6E]/[.18]
-                     text-[#16FF6E] px-4 py-1.5 rounded-full mb-5"
-        >
-          Keunggulan
-        </div>
+      <div className="mb-12 text-center sm:mb-14">
+        <Reveal className="mb-5 flex items-center justify-center gap-3 font-dm text-[11px] uppercase tracking-[.18em] text-[#B6F36A]">
+          <span className="font-syne text-[10px] tracking-normal text-[#737D71]">
+            04
+          </span>
+          <span className="h-px w-6 bg-[#B6F36A]/60" />
+          <span>Keunggulan</span>
+        </Reveal>
 
-        <h2
-          data-aos="fade-up"
-          data-aos-duration="1000"
-          className="font-syne font-extrabold text-white
-                     tracking-[-1px] leading-[1.1] mb-4
-                     text-[clamp(28px,4vw,52px)]"
-        >
-          Alasan Terbaik Memilih SmartAI
-        </h2>
+        <Reveal delay={0.05}>
+          <h2 className="font-syne text-[clamp(28px,4vw,48px)] font-semibold leading-[1.08] tracking-[-.04em] text-[#F1F4EF]">
+            Alasan Terbaik Memilih SmartAI
+          </h2>
+        </Reveal>
 
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1200"
-          className="font-dm text-[16px] text-[#6B8C80] max-w-[500px] mx-auto leading-[1.7]"
-        >
-          Solusi chatbot cerdas yang dirancang khusus untuk keamanan dokumen
-          setiap perusahaan.
-        </p>
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-4 max-w-[560px] font-dm text-[15px] leading-7 text-[#A1AA9F] sm:text-base">
+            Solusi chatbot cerdas yang dirancang khusus untuk keamanan dokumen
+            setiap perusahaan.
+          </p>
+        </Reveal>
       </div>
 
       {/* ── Cards ── */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {reasons.map((item) => (
-          <div
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {reasons.map((item, index) => (
+          <Reveal
             key={item.heading}
-            data-aos="fade-up"
-            data-aos-duration={item.aosDuration}
-            className="group relative p-10
-                       bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
-                       overflow-hidden cursor-default
-                       transition-all duration-300
-                       hover:border-[#16FF6E]/20 hover:-translate-y-1"
+            delay={0.08 * index}
+            className="group relative cursor-default overflow-hidden rounded-xl border border-white/[.08] bg-[#0D120E] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F36A]/30 sm:p-8"
           >
             {/* Top shimmer line */}
             <div
               className="absolute top-0 left-0 right-0 h-px
-                          bg-gradient-to-r from-transparent via-[#16FF6E] to-transparent
+                          bg-gradient-to-r from-transparent via-[#B6F36A] to-transparent
                           opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             />
 
@@ -125,10 +112,10 @@ const SectionWhoWeAre = () => {
               {item.icon}
             </div>
 
-            <h3 className="font-syne font-bold text-[18px] text-white mb-3">
+            <h3 className="mb-3 font-syne text-[17px] font-semibold text-[#F1F4EF]">
               {item.heading}
             </h3>
-            <p className="font-dm text-[14px] text-[#6B8C80] leading-[1.7]">
+            <p className="font-dm text-sm leading-7 text-[#A1AA9F]">
               {item.subheading}
             </p>
 
@@ -136,7 +123,7 @@ const SectionWhoWeAre = () => {
             <div
               className={`absolute -bottom-8 -right-8 w-20 h-20 rounded-full ${item.accentBg} opacity-[.04] pointer-events-none`}
             />
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

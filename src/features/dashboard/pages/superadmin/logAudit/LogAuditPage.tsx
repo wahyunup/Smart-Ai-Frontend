@@ -26,14 +26,14 @@ export const LogAuditPage = () => {
 
   return (
     <MainLayout>
-      <div className="p-10">
+      <div className="px-4 py-6 sm:px-6 lg:px-8">
         {/* ── Page header ── */}
-        <div className="flex justify-between items-end mb-10">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex gap-2 flex-col">
-            <h1 className="font-syne font-extrabold text-white 2xl:text-2xl md:text-xl">
+            <h1 className="font-syne font-semibold tracking-tight text-[#F1F4EF] 2xl:text-2xl md:text-xl">
               Audit Log & Aktivitas
             </h1>
-            <p className="font-dm text-[#6B8C80] 2xl:text-base md:text-sm">
+            <p className="font-dm text-[#A1AA9F] 2xl:text-base md:text-sm">
               Melacak semua aktivitas penting sistem, transaksi data, dan
               kegagalan
             </p>
@@ -41,7 +41,7 @@ export const LogAuditPage = () => {
           <Button
             onclick={exportCsv}
             variant="info"
-            classname="2xl:px-8 2xl:py-3 md:px-5 md:py-2.5 rounded-[10px] font-dm font-medium h-fit"
+            classname="h-fit w-full rounded-[10px] px-5 py-2.5 font-dm font-medium sm:w-auto"
           >
             Export CSV
           </Button>
@@ -49,11 +49,9 @@ export const LogAuditPage = () => {
 
         {/* ── Filters ── */}
         <div
-          className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px]
+          className="bg-[#0D120E] border border-white/[.08] rounded-xl
                       p-6 flex flex-wrap gap-6 items-end mb-8 relative overflow-hidden"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/15 to-transparent" />
-
           <Input
             type="date"
             onchange={handleOnChange}
@@ -79,7 +77,7 @@ export const LogAuditPage = () => {
 
           {/* Company select */}
           <div className="flex flex-col gap-2 flex-1">
-            <label className="font-dm font-medium text-[#6B8C80] md:text-xs 2xl:text-sm">
+            <label className="font-dm font-medium text-[#A1AA9F] md:text-xs 2xl:text-sm">
               Filter Perusahaan
             </label>
             <select
@@ -88,13 +86,12 @@ export const LogAuditPage = () => {
               value={filter.company}
               onChange={handleOnChange}
               className="w-full px-4 py-3 rounded-[10px]
-                         bg-[#0D1F27] border border-[#16FF6E]/[.10]
-                         font-dm text-[#E8F4F0] text-sm
+                         bg-[#111711] border border-[#B6F36A]/[.10]
+                         font-dm text-[#E1E6DE] text-sm
                          outline-none
-                         focus:border-[#16FF6E]/40
-                         focus:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]
+                         focus:border-[#B6F36A]/40
                          transition-all duration-200
-                         [&>option]:bg-[#0D1F27]"
+                         [&>option]:bg-[#111711]"
             >
               <option value="">Semua perusahaan</option>
               {companyList.map(
@@ -109,7 +106,7 @@ export const LogAuditPage = () => {
 
           {/* Type select */}
           <div className="flex flex-col gap-2 flex-1">
-            <label className="font-dm font-medium text-[#6B8C80] md:text-xs 2xl:text-sm">
+            <label className="font-dm font-medium text-[#A1AA9F] md:text-xs 2xl:text-sm">
               Filter Tipe Aktivitas
             </label>
             <select
@@ -118,13 +115,12 @@ export const LogAuditPage = () => {
               value={filter.type}
               onChange={handleOnChange}
               className="w-full px-4 py-3 rounded-[10px]
-                         bg-[#0D1F27] border border-[#16FF6E]/[.10]
-                         font-dm text-[#E8F4F0] text-sm
+                         bg-[#111711] border border-[#B6F36A]/[.10]
+                         font-dm text-[#E1E6DE] text-sm
                          outline-none
-                         focus:border-[#16FF6E]/40
-                         focus:shadow-[0_0_0_3px_rgba(22,255,110,0.07)]
+                         focus:border-[#B6F36A]/40
                          transition-all duration-200
-                         [&>option]:bg-[#0D1F27]"
+                         [&>option]:bg-[#111711]"
             >
               <option value="">Semua Tipe</option>
               {type.map((item) => (
@@ -154,22 +150,21 @@ export const LogAuditPage = () => {
         </div>
 
         {/* ── Table ── */}
-        <div className="bg-[#0A1A20] border border-[#16FF6E]/[.07] rounded-[20px] overflow-hidden relative">
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-[#16FF6E]/20 to-transparent" />
-          <TableHeaderList classname="grid-cols-5 bg-[#16FF6E]/[.05]">
-            <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+        <div className="bg-[#0D120E] border border-white/[.08] rounded-xl overflow-hidden relative">
+          <TableHeaderList classname="grid-cols-5 bg-[#B6F36A]/[.05]">
+            <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
               Waktu
             </span>
-            <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+            <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
               ID Aktor
             </span>
-            <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+            <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
               Aktivitas & Detail
             </span>
-            <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+            <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
               Perusahaan
             </span>
-            <span className="font-dm text-[#6B8C80] text-xs uppercase tracking-wider">
+            <span className="font-dm text-[#A1AA9F] text-xs uppercase tracking-wider">
               Tipe
             </span>
           </TableHeaderList>
@@ -188,15 +183,15 @@ export const LogAuditPage = () => {
               const convertDate = formatDate(item.timestamp);
               return (
                 <>
-                  <span className="font-dm text-[#6B8C80] text-sm">
+                  <span className="font-dm text-[#A1AA9F] text-sm">
                     {convertDate}
                   </span>
                   {item.user === null ? (
-                    <span className="font-dm text-[#6B8C80]/50 text-sm italic">
+                    <span className="font-dm text-[#A1AA9F]/50 text-sm italic">
                       tidak diketahui
                     </span>
                   ) : (
-                    <span className="font-dm text-[#E8F4F0] text-sm">
+                    <span className="font-dm text-[#E1E6DE] text-sm">
                       {item?.user?.id}
                     </span>
                   )}
@@ -209,22 +204,22 @@ export const LogAuditPage = () => {
                       {hoverEffect === i && (
                         <div
                           className="transition-all duration-300 fixed left-1/2 top-1/2 -translate-x-1/2
-                                      bg-[#0A1A20] border border-[#16FF6E]/20 rounded-[14px] p-4 z-50
-                                      font-dm text-[#E8F4F0] text-sm shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
+                                      bg-[#0D120E] border border-[#B6F36A]/20 rounded-[14px] p-4 z-50
+                                      font-dm text-[#E1E6DE] text-sm shadow-[0_8px_40px_rgba(0,0,0,0.5)]"
                         >
                           {item?.activity_description}
                         </div>
                       )}
-                      <span className="font-dm text-[#6B8C80] text-sm">
+                      <span className="font-dm text-[#A1AA9F] text-sm">
                         {item?.activity_description.slice(0, 25)}...
                       </span>
                     </div>
                   ) : (
-                    <span className="font-dm text-[#6B8C80] text-sm">
+                    <span className="font-dm text-[#A1AA9F] text-sm">
                       {item?.activity_description}
                     </span>
                   )}
-                  <span className="font-dm text-[#E8F4F0] text-sm">
+                  <span className="font-dm text-[#E1E6DE] text-sm">
                     {item.company === null
                       ? "tidak diketahui"
                       : item?.company?.name}
@@ -233,14 +228,14 @@ export const LogAuditPage = () => {
                     <span
                       className={`font-dm font-medium text-xs uppercase px-4 py-1.5 rounded-full ${
                         firstText === "Login"
-                          ? "bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20"
+                          ? "bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20"
                           : firstText === "Data"
                             ? "bg-yellow-400/10 text-yellow-400 border border-yellow-400/20"
                             : firstText === "Error"
                               ? "bg-red-500/10 text-red-400 border border-red-500/20"
                               : firstText === "Proses "
-                                ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                                : "bg-white/5 text-[#6B8C80] border border-white/10"
+                                ? "bg-white/[.04] text-[#A1AA9F] border border-white/[.1]"
+                                : "bg-white/5 text-[#A1AA9F] border border-white/10"
                       }`}
                     >
                       {firstText}

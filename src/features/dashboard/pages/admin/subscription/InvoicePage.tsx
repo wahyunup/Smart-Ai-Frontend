@@ -8,13 +8,11 @@ export const InvoicePage = () => {
   return (
     <>
       {/* ── Visible invoice (display) ── */}
-      <div className="flex justify-center items-center min-h-screen bg-[#040B0E]">
+      <div className="flex min-h-screen items-center justify-center bg-[#090C09] px-4 py-8">
         <div className="flex items-center flex-col gap-5">
           {/* Card — keep white bg for print/readability */}
           <div
-            className="bg-white border border-[#16FF6E]/20
-                        shadow-[0_0_0_1px_rgba(22,255,110,0.08),0_20px_60px_rgba(0,0,0,0.5)]
-                        py-5 px-6 rounded-[20px] w-[680px] flex flex-col gap-5"
+            className="flex w-full max-w-[680px] flex-col gap-5 rounded-xl border border-gray-200 bg-white px-6 py-5 shadow-xl"
           >
             {/* Logo row */}
             <div className="flex justify-between items-center">
@@ -22,7 +20,7 @@ export const InvoicePage = () => {
               <img
                 src={logo}
                 alt="logo"
-                className="w-16 h-16 drop-shadow-[0_0_8px_rgba(22,255,110,0.15)]"
+                className="h-16 w-16"
               />
             </div>
 
@@ -34,7 +32,7 @@ export const InvoicePage = () => {
               {isLoading ? (
                 <p className="h-3 w-10 bg-gray-200 animate-pulse rounded-full" />
               ) : (
-                <span className="font-dm font-medium text-xs uppercase px-4 py-1.5 rounded-full bg-[#16FF6E]/10 text-[#16FF6E] border border-[#16FF6E]/20">
+                <span className="font-dm font-medium text-xs uppercase px-4 py-1.5 rounded-full bg-[#B6F36A]/10 text-[#B6F36A] border border-[#B6F36A]/20">
                   {invoice.PaidStatus}
                 </span>
               )}
@@ -93,7 +91,7 @@ export const InvoicePage = () => {
 
             {/* Detail tagihan */}
             <div className="flex flex-col gap-2">
-              <h2 className="font-syne font-semibold text-lg text-[#16FF6E] border-b border-gray-200 pb-2">
+              <h2 className="font-syne font-semibold text-lg text-[#B6F36A] border-b border-gray-200 pb-2">
                 Detail Tagihan
               </h2>
               {isLoading ? (
@@ -111,10 +109,10 @@ export const InvoicePage = () => {
 
             {/* Total */}
             <div className="flex flex-col gap-2 border-b border-gray-200 pb-4">
-              <h2 className="font-syne font-semibold text-lg text-[#16FF6E] border-b border-gray-200 pb-2">
+              <h2 className="font-syne font-semibold text-lg text-[#B6F36A] border-b border-gray-200 pb-2">
                 Total Bayar
               </h2>
-              <div className="flex justify-end font-syne font-extrabold text-xl text-[#16FF6E]">
+              <div className="flex justify-end font-syne font-extrabold text-xl text-[#B6F36A]">
                 {isLoading ? (
                   <p className="h-3 w-40 bg-gray-200 animate-pulse rounded-full" />
                 ) : (

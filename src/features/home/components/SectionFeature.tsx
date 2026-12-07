@@ -1,12 +1,13 @@
+import Reveal from "./Reveal";
+
 const features = [
   {
     heading: "Upload Dokumen",
     subheading:
       "Unggah PDF, Word, Excel. Siap dianalisis dan menjadi sumber jawaban chatbot.",
-    aosDuration: "1400",
     icon: (
       <svg
-        className="w-[22px] h-[22px] text-[#040B0E]"
+        className="h-[22px] w-[22px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -20,10 +21,9 @@ const features = [
     heading: "Ekstraksi Teks Cerdas",
     subheading:
       "Sistem memindai teks dari dokumen, gambar, atau tabel menjadi data yang dapat dicari.",
-    aosDuration: "1600",
     icon: (
       <svg
-        className="w-[22px] h-[22px] text-[#040B0E]"
+        className="h-[22px] w-[22px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -37,10 +37,9 @@ const features = [
     heading: "Chatbot AI",
     subheading:
       "Ajukan pertanyaan. AI memberikan jawaban akurat dengan referensi langsung dari dokumen.",
-    aosDuration: "1800",
     icon: (
       <svg
-        className="w-[22px] h-[22px] text-[#040B0E]"
+        className="h-[22px] w-[22px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -54,10 +53,9 @@ const features = [
     heading: "Dashboard & Monitoring",
     subheading:
       "Lacak penggunaan chatbot, kinerja, dan akurasi data dalam satu dashboard terpusat.",
-    aosDuration: "2000",
     icon: (
       <svg
-        className="w-[22px] h-[22px] text-[#040B0E]"
+        className="h-[22px] w-[22px] text-[#B6F36A]"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -73,76 +71,62 @@ const SectionFeature = () => {
   return (
     <section
       id="feature"
-      className="relative z-10 max-w-[1100px] mx-auto px-10 py-[100px]"
+      className="relative z-10 mx-auto w-full max-w-[1320px] scroll-mt-24 px-6 py-20 sm:px-10 lg:px-14 lg:py-24"
     >
       {/* ── Header ── */}
-      <div className="text-center mb-16">
-        <div
-          data-aos="fade-up"
-          className="inline-block font-dm font-medium text-[12px] uppercase tracking-[.1em]
-                     bg-[#16FF6E]/[.07] border border-[#16FF6E]/[.18]
-                     text-[#16FF6E] px-4 py-1.5 rounded-full mb-5"
-        >
-          Fitur
-        </div>
+      <div className="mb-12 text-center sm:mb-14">
+        <Reveal className="mb-5 flex items-center justify-center gap-3 font-dm text-[11px] uppercase tracking-[.18em] text-[#B6F36A]">
+          <span className="font-syne text-[10px] tracking-normal text-[#737D71]">
+            02
+          </span>
+          <span className="h-px w-6 bg-[#B6F36A]/60" />
+          <span>Fitur</span>
+        </Reveal>
 
-        <h2
-          data-aos="fade-up"
-          data-aos-duration="1000"
-          className="font-syne font-extrabold text-white
-                     tracking-[-1px] leading-[1.1] mb-4
-                     text-[clamp(28px,4vw,52px)]"
-        >
-          Apa yang Bisa Dilakukan SmartAI?
-        </h2>
+        <Reveal delay={0.05}>
+          <h2 className="font-syne text-[clamp(28px,4vw,48px)] font-semibold leading-[1.08] tracking-[-.04em] text-[#F1F4EF]">
+            Apa yang Bisa Dilakukan SmartAI?
+          </h2>
+        </Reveal>
 
-        <p
-          data-aos="fade-up"
-          data-aos-duration="1200"
-          className="font-dm text-[16px] text-[#6B8C80] max-w-[500px] mx-auto leading-[1.7]"
-        >
-          Solusi pintar untuk mengelola dan mengakses dokumen internal dengan
-          cepat dan efisien.
-        </p>
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-4 max-w-[560px] font-dm text-[15px] leading-7 text-[#A1AA9F] sm:text-base">
+            Solusi pintar untuk mengelola dan mengakses dokumen internal dengan
+            cepat dan efisien.
+          </p>
+        </Reveal>
       </div>
 
       {/* ── Feature Grid ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {features.map((feat) => (
-          <div
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {features.map((feat, index) => (
+          <Reveal
             key={feat.heading}
-            data-aos="fade-up"
-            data-aos-duration={feat.aosDuration}
-            className="group relative px-6 py-7
-                       bg-[#0A1A20] border border-white/[.05] rounded-[18px]
-                       overflow-hidden cursor-default
-                       transition-all duration-300
-                       hover:border-[#16FF6E]/20 hover:-translate-y-[3px]"
+            delay={0.08 * index}
+            className="group relative cursor-default overflow-hidden rounded-xl border border-white/[.08] bg-[#0D120E] px-6 py-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#B6F36A]/30"
           >
             {/* Gradient icon box */}
             <div
-              className="w-11 h-11 mb-[18px] rounded-xl
-                          bg-gradient-to-br from-[#0EA84A] to-[#16FF6E]
-                          flex items-center justify-center"
+              className="mb-[18px] flex h-11 w-11 items-center justify-center rounded-lg border border-[#B6F36A]/20 bg-[#B6F36A]/[.08]"
             >
               {feat.icon}
             </div>
 
-            <h3 className="font-syne font-bold text-[15px] text-white mb-2.5">
+            <h3 className="mb-2.5 font-syne text-[15px] font-semibold text-[#F1F4EF]">
               {feat.heading}
             </h3>
-            <p className="font-dm text-[13px] text-[#6B8C80] leading-[1.6]">
+            <p className="font-dm text-[13px] leading-6 text-[#A1AA9F]">
               {feat.subheading}
             </p>
 
             {/* Sliding bottom accent line */}
             <div
               className="absolute bottom-0 left-0 h-0.5 w-0
-                          bg-gradient-to-r from-[#16FF6E] to-transparent
+                          bg-gradient-to-r from-[#B6F36A] to-transparent
                           transition-[width] duration-[400ms]
                           group-hover:w-full"
             />
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
