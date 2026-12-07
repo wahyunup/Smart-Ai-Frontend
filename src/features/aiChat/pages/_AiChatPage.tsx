@@ -31,7 +31,7 @@ export const AiChatPage = () => {
                          text-[#16FF6E] text-[12px]"
             >
               <Sparkles size={12} />
-              ORBIT — SmartAI Assistant
+              ORBIT Assistant
             </div>
 
             {/* ── Heading ── */}

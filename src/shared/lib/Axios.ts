@@ -2,7 +2,7 @@ import axios from "axios";
 import { getCookie, removeCookie } from "../utils/Cookies";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL ,
+  baseURL: import.meta.env.VITE_LOCALHOST ,
   headers: {
     Accept: "application/json",
     "Content-Type": "application/json",

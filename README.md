@@ -1,73 +1,107 @@
-# React + TypeScript + Vite
+# SmartAI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SmartAI adalah aplikasi web untuk membantu tim perusahaan mencari informasi dari dokumen internal lewat chatbot AI. Alih-alih membuka banyak file satu per satu, pengguna bisa bertanya dengan bahasa sehari-hari dan mendapatkan jawaban berdasarkan basis pengetahuan perusahaan.
 
-Currently, two official plugins are available:
+## Kenalan dengan SmartAI
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Bayangkan tim baru butuh mencari prosedur, kebijakan, atau informasi operasional. Biasanya mereka harus tahu dokumen mana yang perlu dibuka dan membaca isinya sendiri. SmartAI dirancang untuk membuat proses itu lebih praktis: perusahaan mengelola dokumen sebagai sumber pengetahuan, lalu karyawan bisa mencari jawabannya melalui chat.
 
-## React Compiler
+Di dalam aplikasi, pengguna dapat:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Bertanya kepada AI dan melanjutkan percakapan.
+- Melihat riwayat percakapan.
+- Mengakses topik pertanyaan cepat sesuai peran.
+- Menggunakan fitur sesuai akses akun perusahaan.
 
-## Expanding the ESLint configuration
+Admin perusahaan mendapat area untuk mengelola dokumen dan staf, melihat dashboard serta log chat, mengatur profil perusahaan, dan mengelola langganan. Superadmin mendapat area terpisah untuk mengelola perusahaan dan admin, melihat transaksi serta audit log, dan mengatur aplikasi.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Alur produk yang dituju: dokumen perusahaan diunggah, isinya diproses menjadi basis pengetahuan, lalu AI menggunakannya sebagai konteks untuk menjawab pertanyaan. Kualitas jawaban dan pemrosesan dokumen bergantung pada layanan backend yang terhubung.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Teknologi | Peran |
+| --- | --- |
+| React 19 | Membangun antarmuka berbasis komponen |
+| TypeScript | Menjaga tipe data dan membantu menemukan kesalahan saat development |
+| Vite | Menjalankan development server dan membuat production build |
+| Tailwind CSS 4 | Styling antarmuka |
+| Material UI dan MUI X Charts | Komponen UI dan visualisasi grafik dashboard |
+| React Router | Navigasi halaman dan routing berdasarkan area aplikasi |
+| Axios | Komunikasi dengan REST API backend |
+| Zustand | State bersama untuk beberapa kebutuhan aplikasi |
+| React Markdown dan remark-gfm | Menampilkan jawaban atau konten Markdown |
+| AOS dan Lucide React | Animasi elemen dan ikon antarmuka |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Dependency pendukung lainnya mencakup `uuid`, `SweetAlert2`, `jsPDF`, dan `html2canvas-pro`.
+
+## Arsitektur folder
+
+Frontend ini menggunakan **feature-based architecture**: kode utama dikelompokkan berdasarkan domain/fitur, bukan hanya berdasarkan jenis file. Komponen yang dipakai lintas fitur ditempatkan di `shared`.
+
+```text
+src/
+├── features/
+│   ├── aiChat/       # Chat AI, percakapan, FAQ, hooks, service, dan konfigurasi
+│   ├── auth/         # Login, registrasi, verifikasi, dan reset password
+│   ├── dashboard/    # Dashboard dan pengelolaan untuk admin/superadmin
+│   └── home/         # Landing page dan pengenalan produk
+├── shared/
+│   ├── components/   # Komponen umum, UI, tabel, chart, sidebar, dan modal
+│   ├── config/       # Konfigurasi navigasi
+│   ├── hooks/        # Hooks lintas fitur
+│   ├── layouts/      # Layout autentikasi dan layout aplikasi
+│   ├── lib/          # Integrasi library, termasuk konfigurasi Axios
+│   ├── store/        # State bersama dengan Zustand
+│   ├── types/        # Tipe TypeScript bersama
+│   └── utils/        # Helper dan fungsi utilitas
+├── assets/           # Aset visual dan ikon
+├── App.tsx           # Definisi halaman dan route aplikasi
+├── App.css
+├── index.css
+└── main.tsx          # Entry point React
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Di dalam feature, pola yang umum dipakai adalah memisahkan `pages`, `components`, `hooks`, dan `services` sesuai kebutuhan fitur. Jadi, alur sebuah fitur lebih mudah ditelusuri, sementara elemen yang dipakai bersama tidak perlu diduplikasi.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Menjalankan di lokal
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Prasyarat
+
+- Node.js 20.19+ atau 22.12+
+- npm
+- Backend SmartAI yang dapat diakses dari lingkungan development
+
+### Instalasi
+
+Buat file `.env` dari contoh yang tersedia:
+
+```bash
+copy .env.example .env
 ```
+
+Isi URL backend di `.env`:
+
+```env
+VITE_LOCALHOST=http://localhost:PORT
+VITE_API_BASE_URL=http://localhost:PORT
+```
+
+`VITE_LOCALHOST` dipakai sebagai base URL Axios, sedangkan `VITE_API_BASE_URL` dipakai oleh koneksi chat streaming. Sesuaikan keduanya dengan alamat backend yang digunakan. Jangan masukkan secret atau kredensial privat ke variable frontend `VITE_*`, karena nilainya dapat ikut terekspos ke browser.
+
+Jalankan development server:
+
+```bash
+npm run dev
+```
+
+Perintah lain yang tersedia:
+
+```bash
+npm run build    # Type-check dan production build
+npm run lint     # Pemeriksaan ESLint
+npm run preview  # Menjalankan preview hasil build
+```
+
+## Catatan integrasi
+
+Repository ini berisi **frontend**. Autentikasi, penyimpanan dan pemrosesan dokumen, pembuatan jawaban AI, serta data dashboard memerlukan backend/API yang sesuai. Frontend berkomunikasi dengan API tersebut melalui konfigurasi URL di `.env`.

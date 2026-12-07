@@ -9,7 +9,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import useToggle from "../../store/isOpen";
 
 export const useSidebar = () => {
-      const { isOpen, setIsOpen } = useToggle();
+  const { isOpen, setIsOpen } = useToggle();
   const location = useLocation();
   const navigate = useNavigate();
   const [isVisiblePlan, setIsVisiblePlan] = useState(false);
