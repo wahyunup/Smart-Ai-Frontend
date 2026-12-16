@@ -70,7 +70,7 @@ const createConversationApi = async (
 
   try {
     const response = await fetch(
-      `${import.meta.env.VITE_API_BASE_URL}/sse/chat`,
+      `${import.meta.env.VITE_API_BASE_URL}sse/chat`,
       {
         method: "POST",
         credentials: "include",
